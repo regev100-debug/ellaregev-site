@@ -1,0 +1,7 @@
+# Netlify builds the site from this repository on every change (including edits saved in /admin).
+[build]
+  command = "pip install -r requirements.txt && python3 src/build.py"
+  publish = "dist"
+
+[build.processing.html]
+  pretty_urls = false

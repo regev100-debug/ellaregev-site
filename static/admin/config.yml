@@ -1,0 +1,211 @@
+# Decap CMS configuration for ellaregev.co.il  (editor at https://ellaregev.co.il/admin/)
+# Every save is a Git commit; Netlify rebuilds the site (~1 minute).
+backend:
+  name: github
+  repo: regev100-debug/ellaregev-site
+  branch: main
+  commit_messages:
+    create: 'עריכה: יצירת {{collection}} "{{slug}}"'
+    update: 'עריכה: עדכון {{collection}} "{{slug}}"'
+    delete: 'עריכה: מחיקת {{collection}} "{{slug}}"'
+    uploadMedia: 'עריכה: העלאת קובץ "{{path}}"'
+    deleteMedia: 'עריכה: מחיקת קובץ "{{path}}"'
+
+# Drafts -> "ready" -> publish. Drafts are not public and do not use Netlify production-deploy credits.
+publish_mode: editorial_workflow
+local_backend: true          # only used when running on localhost (npx decap-server)
+locale: he
+site_url: https://ellaregev.co.il
+display_url: https://ellaregev.co.il
+logo_url: /assets/img/apple-touch-icon.png
+media_folder: static/assets/img/uploads
+public_folder: /assets/img/uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ------------------------------------------------------------------ articles
+  - name: guides
+    label: מדריכים ומאמרים
+    label_singular: מדריך
+    description: 'מאמרים על ייפוי כוח מתמשך וצוואות — המנוע העיקרי של האתר בגוגל. כדי להוסיף את מספר שנות הניסיון שמתעדכן לבד, כתבו [שנים].'
+    folder: content/guides
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: h1
+    slug: '{{fields.slug}}'
+    summary: '{{h1}}'
+    sortable_fields: [order, date, h1]
+    view_filters:
+      - { label: 'ייפוי כוח מתמשך', field: cluster, pattern: epoa }
+      - { label: 'צוואות וירושות', field: cluster, pattern: wills }
+    fields:
+      - { label: 'כותרת ראשית (H1)', name: h1, widget: string, hint: 'הכותרת שמופיעה בראש המאמר.' }
+      - { label: 'כתובת העמוד (באנגלית)', name: slug, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'אותיות אנגליות קטנות, ספרות ומקפים בלבד, למשל: will-for-blended-family'], hint: 'נקבעת פעם אחת. אחרי הפרסום לא לשנות, כי זה שובר קישורים ופוגע בגוגל.' }
+      - { label: 'נושא', name: cluster, widget: select, options: [{ label: 'ייפוי כוח מתמשך ואפוטרופסות', value: epoa }, { label: 'צוואות וירושות', value: wills }] }
+      - { label: 'כותרת לגוגל (Title)', name: title, widget: string, pattern: ['^.{20,70}$', 'בין 20 ל־70 תווים'], hint: 'עד כ־60 תווים מוצגים בגוגל. מומלץ לסיים ב: | עו״ד אלה רגב' }
+      - { label: 'תיאור לגוגל (Description)', name: description, widget: text, pattern: ['^[\s\S]{70,180}$', 'בין 70 ל־180 תווים'], hint: 'משפט או שניים שמופיעים מתחת לכותרת בתוצאות החיפוש. מומלץ 120–160 תווים.' }
+      - { label: 'פתיח', name: lead, widget: text, hint: 'פסקה קצרה שמופיעה מתחת לכותרת.' }
+      - { label: 'בקצרה (נקודות עיקריות)', name: summary, widget: list, field: { label: 'נקודה', name: item, widget: string }, required: false, hint: '2–4 נקודות. מופיעות בתיבת "בקצרה" בראש המאמר.' }
+      - { label: 'תוכן המאמר', name: body, widget: richtext, hint: 'השתמשו ב"כותרת 2" לחלוקה לפרקים. קישור לעמוד באתר: כתבו את שם הקובץ, למשל enduring-poa.html' }
+      - label: 'שאלות נפוצות'
+        name: faq
+        widget: list
+        required: false
+        summary: '{{fields.q}}'
+        hint: 'מופיעות בסוף המאמר וגם בתוצאות גוגל.'
+        fields:
+          - { label: 'שאלה', name: q, widget: string }
+          - { label: 'תשובה', name: a, widget: text }
+      - { label: 'תאריך פרסום', name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false }
+      - { label: 'תאריך עדכון', name: updated, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false, required: false, hint: 'מוצג כ"עודכן". עדכנו כשמשנים תוכן מהותי.' }
+      - { label: 'סדר הופעה', name: order, widget: number, value_type: int, default: 100, hint: 'מספר קטן = מופיע קודם ברשימות.' }
+      - { label: 'טיוטה (לא להציג באתר)', name: draft, widget: boolean, default: false, required: false }
+
+  # ------------------------------------------------------------------ practice areas (fixed set)
+  - name: practices
+    label: תחומי התמחות
+    label_singular: תחום
+    description: 'שמונה עמודי השירות. אפשר לערוך את כל הטקסטים; עמודים חדשים מוסיפים דרך המנהל הטכני.'
+    folder: content/practices
+    extension: md
+    format: frontmatter
+    create: false
+    delete: false
+    identifier_field: nav
+    summary: '{{nav}}'
+    sortable_fields: [order, nav]
+    fields:
+      - { label: 'שם בתפריט', name: nav, widget: string }
+      - { label: 'כותרת ראשית (H1)', name: h1, widget: string }
+      - { label: 'כתובת העמוד', name: slug, widget: hidden }
+      - label: 'אייקון'
+        name: icon
+        widget: select
+        options:
+          - { label: 'טבעות', value: rings }
+          - { label: 'מטבעות', value: coins }
+          - { label: 'משפחה', value: family }
+          - { label: 'בית', value: home }
+          - { label: 'לחיצת יד', value: handshake }
+          - { label: 'מטוס', value: plane }
+          - { label: 'מגילה', value: scroll }
+          - { label: 'מגן', value: shield }
+          - { label: 'מאזניים', value: scale }
+          - { label: 'ספר', value: book }
+      - { label: 'כותרת לגוגל (Title)', name: title, widget: string, pattern: ['^.{20,70}$', 'בין 20 ל־70 תווים'] }
+      - { label: 'תיאור לגוגל (Description)', name: description, widget: text, pattern: ['^[\s\S]{70,180}$', 'בין 70 ל־180 תווים'] }
+      - { label: 'פתיח', name: lead, widget: text }
+      - { label: 'טקסט בכרטיס (דף הבית)', name: card, widget: text, hint: 'משפט קצר לכרטיס בדף הבית.' }
+      - { label: 'תוכן העמוד', name: body, widget: richtext }
+      - label: 'שאלות נפוצות'
+        name: faq
+        widget: list
+        required: false
+        summary: '{{fields.q}}'
+        fields:
+          - { label: 'שאלה', name: q, widget: string }
+          - { label: 'תשובה', name: a, widget: text }
+      - { label: 'סדר הופעה', name: order, widget: number, value_type: int }
+
+  # ------------------------------------------------------------------ single pages & settings
+  - name: settings
+    label: פרטי המשרד ועמודים
+    description: 'פרטי התקשרות, אודות, הרצאות, מכתבי תודה ושאלות נפוצות.'
+    editor: { preview: false }
+    files:
+      - name: office
+        label: פרטי המשרד
+        file: content/settings/office.yml
+        fields:
+          - { label: 'טלפון במשרד', name: phone, widget: string }
+          - { label: 'נייד / וואטסאפ', name: mobile, widget: string }
+          - { label: 'פקס', name: fax, widget: string, required: false }
+          - { label: 'דוא״ל', name: email, widget: string }
+          - { label: 'עמוד פייסבוק (קישור)', name: facebook, widget: string, required: false }
+          - { label: 'כתובת מלאה', name: address_line, widget: string }
+          - { label: 'רחוב ומספר (לגוגל)', name: street, widget: string }
+          - { label: 'עיר', name: city, widget: string }
+          - { label: 'חיפוש בניווט (Waze / Google Maps)', name: maps_query, widget: string, hint: 'כתובת קצרה שהניווט מבין, למשל: בית הדפוס 12 ירושלים' }
+          - { label: 'עורכת דין משנת', name: lawyer_since, widget: number, value_type: int, hint: 'ממנו מחושב מספר שנות הניסיון באתר.' }
+          - { label: 'תמונה ראשית', name: portrait, widget: image, hint: 'תמונת דיוקן לאורך (גובה גדול מרוחב), לפחות 800 פיקסלים רוחב.' }
+          - { label: 'תמונה לעמוד ההרצאות', name: portrait_lecture, widget: image, required: false }
+          - label: 'שעות פעילות'
+            name: opening_hours
+            widget: list
+            required: false
+            summary: '{{fields.days}} {{fields.opens}}–{{fields.closes}}'
+            hint: 'ריק = לא מוצג. מופיע בעמוד צור קשר ובגוגל.'
+            fields:
+              - { label: 'ימים', name: days, widget: select, options: [{ label: 'ראשון–חמישי', value: Su-Th }, { label: 'ראשון', value: Su }, { label: 'שני', value: Mo }, { label: 'שלישי', value: Tu }, { label: 'רביעי', value: We }, { label: 'חמישי', value: Th }, { label: 'שישי', value: Fr }] }
+              - { label: 'משעה', name: opens, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'בפורמט 09:00'] }
+              - { label: 'עד שעה', name: closes, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'בפורמט 17:00'] }
+          - { label: 'הוראות הגעה (חניה, תחבורה ציבורית, נגישות)', name: arrival_notes, widget: list, required: false, field: { label: 'שורה', name: note, widget: string } }
+          - { label: 'נוסח שכר טרחה ("הפגישה הראשונה")', name: fee_policy, widget: text }
+
+      - name: about
+        label: עמוד אודות
+        file: content/pages/about.md
+        editor: { preview: true }
+        fields:
+          - { label: 'כותרת ראשית', name: h1, widget: string }
+          - { label: 'פתיח', name: lead, widget: text }
+          - { label: 'כותרת לגוגל (Title)', name: title, widget: string, pattern: ['^.{20,70}$', 'בין 20 ל־70 תווים'] }
+          - { label: 'תיאור לגוגל (Description)', name: description, widget: text, pattern: ['^[\s\S]{70,180}$', 'בין 70 ל־180 תווים'] }
+          - { label: 'תוכן', name: body, widget: richtext, hint: 'כתבו [שנים] כדי להציג את מספר שנות הניסיון שמתעדכן לבד.' }
+
+      - name: lectures
+        label: עמוד הרצאות
+        file: content/settings/lectures.yml
+        fields:
+          - { label: 'כותרת ראשית', name: h1, widget: string }
+          - { label: 'פתיח', name: lead, widget: text }
+          - { label: 'כותרת לגוגל (Title)', name: title, widget: string, pattern: ['^.{20,70}$', 'בין 20 ל־70 תווים'] }
+          - { label: 'תיאור לגוגל (Description)', name: description, widget: text, pattern: ['^[\s\S]{70,180}$', 'בין 70 ל־180 תווים'] }
+          - { label: 'למה הרצאה (טקסט פתיחה)', name: intro, widget: richtext }
+          - { label: 'למי זה מתאים', name: audiences, widget: list, field: { label: 'קהל', name: item, widget: string } }
+          - { label: 'איך זה עובד', name: how_it_works, widget: richtext }
+          - label: 'נושאי הרצאות'
+            name: topics
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: 'כותרת', name: title, widget: string }
+              - { label: 'תיאור', name: text, widget: text }
+              - { label: 'אייקון', name: icon, widget: select, default: book, options: [{ label: 'מגן', value: shield }, { label: 'מגילה', value: scroll }, { label: 'משפחה', value: family }, { label: 'ספר', value: book }, { label: 'מאזניים', value: scale }, { label: 'לחיצת יד', value: handshake }, { label: 'בית', value: home }, { label: 'כובע סיום', value: cap }] }
+          - label: 'שאלות נפוצות'
+            name: faq
+            widget: list
+            summary: '{{fields.q}}'
+            fields:
+              - { label: 'שאלה', name: q, widget: string }
+              - { label: 'תשובה', name: a, widget: text }
+
+      - name: testimonials
+        label: מכתבי תודה
+        file: content/settings/testimonials.yml
+        fields:
+          - label: 'מכתבי תודה'
+            name: testimonials
+            widget: list
+            summary: '{{fields.signature}}: {{fields.text}}'
+            hint: 'ללא שמות לקוחות ופרטים מזהים. רק מכתבים אמיתיים, בהסכמת הכותבים.'
+            fields:
+              - { label: 'טקסט המכתב', name: text, widget: text }
+              - { label: 'חתימה', name: signature, widget: string, default: 'מכתב תודה' }
+
+      - name: home
+        label: דף הבית — שאלות נפוצות
+        file: content/settings/home.yml
+        fields:
+          - label: 'שאלות נפוצות בדף הבית'
+            name: faq
+            widget: list
+            summary: '{{fields.q}}'
+            fields:
+              - { label: 'שאלה', name: q, widget: string }
+              - { label: 'תשובה', name: a, widget: text }
+          - { label: 'נושאים נוספים (עמוד תחומי התמחות)', name: extra_topics, widget: list, field: { label: 'נושא', name: item, widget: string } }

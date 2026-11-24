@@ -1,0 +1,9 @@
+html, body { direction: rtl; background: #fbf8f3; }
+.pv { max-width: 760px; margin: 0 auto; padding: 32px 24px 60px; }
+.pv h1 { font-size: 2.1rem; margin: 8px 0 12px; }
+.pv .tldr { margin: 22px 0; }
+.pv-faq { border: 1px solid #e7dfd3; border-radius: 12px; padding: 12px 16px; margin: 10px 0; background: #fff; }
+.pv-faq summary { font-weight: 700; }
+.pv-seo { margin-top: 40px; padding: 16px; border: 1px dashed #a8834f; border-radius: 12px; background: #fff; font-family: Arial, sans-serif; }
+.pv-g-t { color: #1a0dab; font-size: 18px; margin-top: 8px; }
+.pv-g-d { color: #4d5156; font-size: 14px; }
