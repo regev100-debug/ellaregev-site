@@ -22,7 +22,7 @@ faq:
 date: 2026-11-15
 updated: 2026-11-15
 order: 8
-draft: true
+draft: false
 ---
 ## העילות העיקריות
 
