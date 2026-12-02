@@ -10,7 +10,22 @@ maps_query: בית הדפוס 12 ירושלים
 lawyer_since: 1994
 portrait: /assets/img/ella-regev.jpg
 portrait_lecture: /assets/img/ella-regev-lecture.jpg
-opening_hours: []
+opening_hours:
+  - days: Su
+    opens: "09:00"
+    closes: "18:00"
+  - days: Mo
+    opens: "09:00"
+    closes: "18:00"
+  - days: Tu
+    opens: "09:00"
+    closes: "16:30"
+  - days: We
+    opens: "09:00"
+    closes: "18:00"
+  - days: Th
+    opens: "10:00"
+    closes: "18:00"
 arrival_notes: []
 fee_policy: שכר הטרחה נקבע מראש ובשקיפות, בהתאם לסוג השירות ולמורכבות התיק.
   תקבלו הצעה ברורה לפני שמתחילים — בלי הפתעות.
