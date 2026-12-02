@@ -36,7 +36,7 @@ def icon(k, cls=""):
 
 WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.8zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>'
 
-LOGO = '''<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#7a1f35"/><circle cx="24" cy="24" r="19.5" fill="none" stroke="#a8834f" stroke-width="1"/><text x="24" y="30.5" text-anchor="middle" font-family="Georgia,'Frank Ruhl Libre',serif" font-size="17" font-weight="700" fill="#fff" letter-spacing="1">ER</text></svg>'''
+LOGO = '''<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#7a1f35"/><circle cx="24" cy="24" r="19.5" fill="none" stroke="#a8834f" stroke-width="1"/><text x="24" y="30.5" text-anchor="middle" font-family="Assistant,Arial,sans-serif" font-size="17" font-weight="700" fill="#fff" letter-spacing="1">ER</text></svg>'''
 
 NAV = [("index.html","דף הבית"),("about.html","אודות"),("practice-areas.html","תחומי התמחות"),("guides.html","מדריכים"),("lectures.html","הרצאות"),("testimonials.html","מכתבי תודה"),("contact.html","צור קשר")]
 
@@ -130,7 +130,7 @@ def head(path, title, desc, schema_nodes, og_type="website", og_img="assets/img/
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/assistant-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/frank-ruhl-libre-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/assistant-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={VER}">
 <script type="application/ld+json">{graph}</script>
 <meta name="site-cfg" data-pixel="{esc(META_PIXEL_ID)}" data-ga4="{esc(GA4_ID)}">
