@@ -151,7 +151,7 @@ def header(path):
     items = "".join(f'<li><a href="{p}"{" aria-current=\"page\"" if (p==path or (p=="practice-areas.html" and path in [x["slug"]+".html" for x in PRACTICES]) or (p=="guides.html" and path in GUIDE_PAGES)) else ""}>{n}</a></li>' for p,n in NAV)
     return f'''<header class="top">
  <div class="wrap">
-  <a class="brand" href="index.html" aria-label="{esc(FULLNAME)} – לדף הבית">{LOGO}<span><b>עו״ד אלה רגב</b><small>עורכת דין ומגשרת · דיני משפחה</small></span></a>
+  <a class="brand" href="index.html">{LOGO}<span><b>עו״ד אלה רגב</b><small>עורכת דין ומגשרת · דיני משפחה</small></span></a>
   <nav class="nav" id="nav" aria-label="ניווט ראשי"><ul>{items}</ul></nav>
   <div class="top-cta"><a class="tel-link" href="tel:{PHONE_INTL}">{PHONE}</a><a class="btn" href="contact.html">לתיאום פגישה</a></div>
   <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="פתיחת תפריט"><span></span></button>
@@ -693,8 +693,11 @@ def contact():
     schema = [org_schema(), crumbs_schema([("index.html","דף הבית"),(p,"צור קשר")]), {"@type":"ContactPage","url":url(p),"about":{"@id":ORG_ID}}]
     write(p, head(p, "צור קשר | עו״ד אלה רגב, דיני משפחה בירושלים", f"לתיאום פגישת ייעוץ עם עו״ד אלה רגב: {PHONE}, וואטסאפ {MOBILE}. {STREET.split(',')[0]}, {CITY}.", schema) + header(p) + body + footer())
 
+# Date of the last real review of each legal page (not the build date)
+LEGAL_UPDATED = {"accessibility.html": "02.12.2026", "privacy.html": "02.12.2026"}
+
 def legal(p, h1, title, desc, inner):
-    body = page_hero(p, [("index.html","דף הבית"),(p,h1)], h1, f"עודכן לאחרונה: {datetime.date.today().strftime('%d.%m.%Y')}") + f'<section class="section"><div class="wrap prose legal">{inner}</div></section>'
+    body = page_hero(p, [("index.html","דף הבית"),(p,h1)], h1, f"עודכן לאחרונה: {LEGAL_UPDATED[p]}") + f'<section class="section"><div class="wrap prose legal">{inner}</div></section>'
     write(p, head(p, title, desc, [org_schema(), crumbs_schema([("index.html","דף הבית"),(p,h1)])]) + header(p) + body + footer())
 
 def accessibility():
@@ -702,7 +705,7 @@ def accessibility():
 <p>משרד עו״ד אלה רגב רואה חשיבות בהנגשת האתר לכלל הציבור, ובכלל זה לאנשים עם מוגבלות, בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות ולתקנות הנגישות לשירות.</p>
 <h2>התאמות שבוצעו באתר</h2>
 <ul>
-<li>האתר נבנה בהתאם להנחיות התקן הישראלי ת״י 5568 המבוסס על הנחיות WCAG 2.0 ברמה AA, ונבדק בכלי בדיקה אוטומטי לנגישות (axe-core) ללא ממצאים ברמות A ו-AA.</li>
+<li>האתר נבנה בהתאם להנחיות התקן הישראלי ת״י 5568 המבוסס על הנחיות WCAG 2.0 ברמה AA, ונבדק (לאחרונה ב-02.12.2026) בכלי בדיקה אוטומטי לנגישות (axe-core) מול WCAG 2.0 ו-WCAG 2.1 ברמות A ו-AA, ללא ממצאים.</li>
 <li>מבנה כותרות תקין, שפת עמוד מוגדרת (עברית, מימין לשמאל) וקישור "דלג לתוכן הראשי".</li>
 <li>ניווט מלא באמצעות המקלדת, עם סימון ברור של הרכיב שבפוקוס.</li>
 <li>ניגודיות צבעים מספקת, טקסט שניתן להגדלה באמצעות הדפדפן ללא אובדן תוכן.</li>
