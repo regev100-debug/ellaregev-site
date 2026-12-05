@@ -2,6 +2,8 @@
 [build]
   command = "pip install -r requirements.txt && python3 src/build.py"
   publish = "dist"
+  # Skip the build (and its credits) when a commit only touches the social-posts agent files.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)content/social' ':(exclude)tools/social'"
 
 [build.processing.html]
   pretty_urls = false
