@@ -5,22 +5,6 @@
 # log:     what was scheduled (date, slug). Never repeat a slug within 8 weeks.
 
 queue:
-  - slug: new_site
-    link: /
-    graphic: {style: photo, photo: main, kicker: "אתר חדש למשרד", title: "האתר החדש של המשרד באוויר", points: "מדריכים על ייפוי כוח מתמשך וצוואות|בדיקה עצמית ב־2 דקות|תיאום פגישה בוואטסאפ"}
-    text: |
-      אתר חדש למשרד 🌿
-
-      שמחה לשתף שהאתר של המשרד עלה בגרסה חדשה: ellaregev.co.il
-
-      מה תמצאו בו:
-      • מדריכים בשפה פשוטה על ייפוי כוח מתמשך, צוואות וירושות
-      • מידע על גירושין, מזונות, משמורת וגישור
-      • בדיקה עצמית קצרה: האם ההורה שלכם צריך ייפוי כוח מתמשך?
-      • אפשרות לקבוע פגישת ייעוץ, בטלפון, בוואטסאפ או בטופס
-
-      עורכת דין משנת 1994, ועדיין מאמינה שהדבר הכי חשוב הוא להסביר ללקוח בבירור מה האפשרויות שלו.
-
   - slug: epoa
     link: /epoa-for-parents.html
     graphic: {style: wine, kicker: "ייפוי כוח מתמשך", title: "להחליט מראש, כל עוד אפשר", points: "מי יחליט בענייני כספים ורכוש|מי יחליט בענייני בריאות|מתי ייפוי הכוח ייכנס לתוקף"}
@@ -89,4 +73,5 @@ backlog:
   - {slug: divorce_first_steps, link: /divorce.html, angle: "שוקלים גירושין? הצעדים הראשונים שכדאי לעשות"}
   - {slug: first_meeting, link: /contact.html, angle: "מה קורה בפגישת הייעוץ הראשונה במשרד"}
 
-log: []
+log:
+  - {date: 2026-12-06, slug: new_site, scheduled_for: "2026-12-09 09:30 Asia/Jerusalem"}
