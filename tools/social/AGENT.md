@@ -41,11 +41,11 @@ Goal: one approved post per run on the business page **עו״ד אלה רגב - 
    If not signed in, a CAPTCHA appears, or anything unexpected: stop and ask ER. Never change page settings.
    - **Graphic onto ER's Mac first.** The browser runs on ER's Mac and can only attach a file from there.
      Send the PNG with SendUserFile (this gives a file_uuid), then copy it with `device_commit_files` to
-     `ellaregev-social/{slug}.png` inside a connected folder (preferably `~/Pictures`; check `get_device_info`).
-     If no folder is connected, ask ER once to add one (Claude desktop app → "+" → Add folder) and continue
+     `~/Documents/ellaregev-social/{slug}.png` (ER's connected folder; confirm it with `get_device_info`).
+     If that folder isn't connected, ask ER once to add it (Claude desktop app → "+" → Add folder) and continue
      without it. Clicking "הוספת תמונה/סרטון" opens the macOS file dialog, which the browser tools cannot drive:
      use computer use to pick the file if it is available; otherwise ask ER to choose
-     `ellaregev-social/{slug}.png` in that dialog and reply "image added". Then check that exactly one image is attached.
+     `Documents/ellaregev-social/{slug}.png` in that dialog and reply "image added". Then check that exactly one image is attached.
    - Widen the pane first if the schedule section is cut off (`resize_window` 1280x900; reset to `desktop` afterwards).
    - Time fields are spinbuttons: focus them, then use the Up/Down arrow keys (typing digits does nothing). Check the
      values read back as the approved date/time, and that the timezone is Asia/Jerusalem.
