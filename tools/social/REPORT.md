@@ -48,7 +48,7 @@ If no post was published in the period, send a 3-line note with site traffic and
 
 Send ER the draft (subject + body) in the chat and ask: **"send?"**. Only after ER replies "send" (or asks for edits
 and then approves), send one email via the Gmail connector from ER's account:
-- To: ellaregevlaw@gmail.com (Ella) · Cc: ER's own address (the connector account)
+- To: ellaregevlaw@gmail.com and ellaregev7@gmail.com (Ella) · Cc: ER's own address (the connector account)
 - Plain, readable HTML: the table as a real table, RTL (`dir="rtl"`).
 If there is no reply, do not send. Append the numbers to `content/social/metrics.yml` either way and push to `main`
 (`social: weekly metrics {date}`; social-only commits skip the site build).
