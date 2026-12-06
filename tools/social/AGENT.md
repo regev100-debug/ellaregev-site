@@ -39,6 +39,19 @@ Goal: one approved post per run on the business page **עו״ד אלה רגב - 
    business.facebook.com → the page above → Create post → paste text → upload the graphic
    → Schedule (date/time from the preview) → confirm. Take a screenshot of the scheduled post and send it.
    If not signed in, a CAPTCHA appears, or anything unexpected: stop and ask ER. Never change page settings.
+   - **Graphic onto ER's Mac first.** The browser runs on ER's Mac and can only attach a file from there.
+     Send the PNG with SendUserFile (this gives a file_uuid), then copy it with `device_commit_files` to
+     `ellaregev-social/{slug}.png` inside a connected folder (preferably `~/Pictures`; check `get_device_info`).
+     If no folder is connected, ask ER once to add one (Claude desktop app → "+" → Add folder) and continue
+     without it. Clicking "הוספת תמונה/סרטון" opens the macOS file dialog, which the browser tools cannot drive:
+     use computer use to pick the file if it is available; otherwise ask ER to choose
+     `ellaregev-social/{slug}.png` in that dialog and reply "image added". Then check that exactly one image is attached.
+   - Widen the pane first if the schedule section is cut off (`resize_window` 1280x900; reset to `desktop` afterwards).
+   - Time fields are spinbuttons: focus them, then use the Up/Down arrow keys (typing digits does nothing). Check the
+     values read back as the approved date/time, and that the timezone is Asia/Jerusalem.
+   - Turn off "שיתוף בסטורי בפייסבוק" (Story share), which isn't part of the approved post. In the dialog choose
+     "לא לשתף את הפוסט הזה" (this post only), never the all-posts option.
+   - Dismiss any "schedule another post" or tip pop-ups, then confirm the post under Content → Scheduled.
 9. **Record.** Move the item from `queue`/`backlog` to `log` with `{date, slug, scheduled_for}` and push to `main`
    (commit message `social: scheduled {slug}`). Social files are excluded from site builds (see netlify.toml),
    so this does not use Netlify credits.
