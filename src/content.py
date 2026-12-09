@@ -27,8 +27,10 @@ def _front(path):
         raise ContentError(f"{os.path.relpath(path, ROOT)}: missing front matter (--- ... ---)")
     return (yaml.safe_load(m.group(1)) or {}), m.group(2)
 
+TOKEN_RE = re.compile(r"\\?\[שנים\\?\]")   # also the CMS editor's escaped form \[שנים] / \[שנים\]
+
 def tok(s):
-    return s.replace(TOKEN, YT) if isinstance(s, str) else s
+    return TOKEN_RE.sub(YT, s) if isinstance(s, str) else s
 
 def _tables(h):
     # house style for comparison tables: class "cmp", first cell of each body row is a row header
