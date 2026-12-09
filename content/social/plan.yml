@@ -5,23 +5,6 @@
 # log:     what was scheduled (date, slug). Never repeat a slug within 8 weeks.
 
 queue:
-  - slug: lectures
-    link: /lectures.html
-    graphic: {style: photo, photo: lecture, kicker: "הרצאות לארגונים", title: "ייפוי כוח מתמשך וצוואות, לקהל שלכם", points: "מועדוני גמלאים ודיור מוגן|ועדי עובדים לקראת פרישה|מתנ״סים ועמותות"}
-    text: |
-      הרצאה על ייפוי כוח מתמשך וצוואות, לקהל שלכם 🎤
-
-      אני מעבירה הרצאות לארגונים, מוסדות וקהילות: מועדוני גמלאים, דיור מוגן, ועדי עובדים לקראת פרישה, מתנ"סים ועמותות.
-
-      בהרצאה מדברים בשפה פשוטה על:
-      • ייפוי כוח מתמשך: מה זה ולמה כדאי לא לחכות
-      • צוואות: איך מונעים מחלוקות במשפחה
-      • הורה מבוגר במשפחה: מה עושים ומתי
-
-      ההרצאה מותאמת לקהל ולמסגרת, ובסופה יש זמן לשאלות.
-
-      לפרטים ולתיאום:
-
   - slug: mutual_will
     link: /mutual-will.html
     graphic: {style: cream, kicker: "צוואה הדדית", title: "נוחה, אבל חשוב להבין על מה חותמים", points: "ביטול כפוף לכללים מיוחדים בחוק|בחיי שניהם: הודעה בכתב לבן הזוג|לחשוב מראש על שינוי נסיבות"}
@@ -59,3 +42,4 @@ backlog:
 log:
   - {date: 2026-12-06, slug: new_site, scheduled_for: "2026-12-06 13:30 Asia/Jerusalem"}
   - {date: 2026-12-09, slug: epoa, scheduled_for: "2026-12-13 09:30 Asia/Jerusalem"}
+  - {date: 2026-12-09, slug: lectures, scheduled_for: "2026-12-16 09:30 Asia/Jerusalem"}
