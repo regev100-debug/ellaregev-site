@@ -52,6 +52,15 @@ Goal: one approved post per run on the business page **עו״ד אלה רגב - 
    - Turn off "שיתוף בסטורי בפייסבוק" (Story share), which isn't part of the approved post. In the dialog choose
      "לא לשתף את הפוסט הזה" (this post only), never the all-posts option.
    - Dismiss any "schedule another post" or tip pop-ups, then confirm the post under Content → Scheduled.
+   - **Order that works:** open a fresh composer and ask ER to attach the image *first*; then fill text, date/time
+     and Story-off, verify, and schedule. Ask ER not to reload or press back: either clears the whole draft.
+   - The browser pane holds only one draft: never open a second composer or navigate away before Meta shows
+     "הפוסט שלך תוזמן" (your post was scheduled). If no confirmation appears, read the page for the dialog
+     first; only then check Content → Scheduled (and expect to redo the draft if it isn't there).
+   - Meta's floating AI bubble (bottom-left) can cover the centre of the "תזמון" (Schedule) button. Click a point
+     where `document.elementFromPoint` returns the button (e.g. its right edge). Never click "פרסמי" (publish now).
+   - Map click coordinates from page rects with `800 / innerWidth`; the pane size can change between turns.
+   - After scheduling, close the "boost" pop-up without boosting.
 9. **Record.** Move the item from `queue`/`backlog` to `log` with `{date, slug, scheduled_for}` and push to `main`
    (commit message `social: scheduled {slug}`). Social files are excluded from site builds (see netlify.toml),
    so this does not use Netlify credits.

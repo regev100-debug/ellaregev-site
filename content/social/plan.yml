@@ -4,24 +4,7 @@
 # backlog: topic ideas; each must link to an existing page on ellaregev.co.il.
 # log:     what was scheduled (date, slug). Never repeat a slug within 8 weeks.
 
-queue:
-  - slug: mutual_will
-    link: /mutual-will.html
-    graphic: {style: cream, kicker: "צוואה הדדית", title: "נוחה, אבל חשוב להבין על מה חותמים", points: "ביטול כפוף לכללים מיוחדים בחוק|בחיי שניהם: הודעה בכתב לבן הזוג|לחשוב מראש על שינוי נסיבות"}
-    needs_legal_review: true
-    text: |
-      צוואה הדדית: נוחה, אבל חשוב להבין מה חותמים עליה
-
-      בני זוג רבים עורכים צוואה הדדית, שבה כל אחד מוריש לשני, ולאחר מכן הרכוש עובר לילדים.
-
-      מה שפחות אנשים יודעים:
-      • ביטול או שינוי של צוואה הדדית כפוף לכללים מיוחדים בחוק
-      • כל עוד שני בני הזוג בחיים, ביטול מחייב הודעה בכתב לבן הזוג השני
-      • כדאי לחשוב מראש מה יקרה אם הנסיבות ישתנו
-
-      כל מצב משפחתי שונה. המדריך מסביר את העקרונות, ובפגישת ייעוץ בודקים מה נכון לכם.
-
-      ריכזתי את הנקודות החשובות במדריך קצר:
+queue: []
 
 backlog:
   - {slug: epoa_vs_guardianship, link: /epoa-vs-guardianship.html, angle: "ייפוי כוח מתמשך או אפוטרופסות: מי מחליט, ומה ההבדל המעשי"}
@@ -43,3 +26,4 @@ log:
   - {date: 2026-12-06, slug: new_site, scheduled_for: "2026-12-06 13:30 Asia/Jerusalem"}
   - {date: 2026-12-09, slug: epoa, scheduled_for: "2026-12-13 09:30 Asia/Jerusalem"}
   - {date: 2026-12-09, slug: lectures, scheduled_for: "2026-12-16 09:30 Asia/Jerusalem"}
+  - {date: 2026-12-09, slug: mutual_will, scheduled_for: "2026-12-20 09:30 Asia/Jerusalem"}
