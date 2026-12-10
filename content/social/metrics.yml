@@ -1,2 +1,9 @@
 # Weekly metrics appended by the report agent (tools/social/REPORT.md). Counts only, no personal data.
-weeks: []
+weeks:
+  - week: 2026-12-03..2026-12-09
+    status: partial  # GA4 and Netlify asked for login on 2026-12-10; site sessions and leads not collected
+    posts:
+      - {slug: new_site, date: 2026-12-06, views: 1739, viewers: 850, interactions: 30, reactions: 15, comments: 9, shares: 6, link_clicks: 15, click_rate_pct: 1.76, sessions: null, leads: null}
+    page: {views_7d: 1748, viewers_7d: 1006, interactions_7d: 111, link_clicks_7d: 15, page_visits_7d: 17, new_followers_7d: 3}
+    site: {sessions_total: null, fb_sessions: null}
+    leads: {total: null, facebook: null}
