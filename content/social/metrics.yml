@@ -1,9 +1,9 @@
 # Weekly metrics appended by the report agent (tools/social/REPORT.md). Counts only, no personal data.
 weeks:
   - week: 2026-12-03..2026-12-09
-    status: partial  # Netlify not signed in; leads not collected yet
+    status: complete  # only form submission in Netlify was an internal test (2026-12-02), excluded
     posts:
-      - {slug: new_site, date: 2026-12-06, views: 1739, viewers: 850, interactions: 30, reactions: 15, comments: 9, shares: 6, link_clicks: 15, click_rate_pct: 1.76, sessions: 16, sessions_tagged: 9, sessions_fb_referral: 7, engaged_sessions: 8, leads: null}
+      - {slug: new_site, date: 2026-12-06, views: 1739, viewers: 850, interactions: 30, reactions: 15, comments: 9, shares: 6, link_clicks: 15, click_rate_pct: 1.76, sessions: 16, sessions_tagged: 9, sessions_fb_referral: 7, engaged_sessions: 8, leads: 0}
     page: {views_7d: 1748, viewers_7d: 1006, interactions_7d: 111, link_clicks_7d: 15, page_visits_7d: 17, new_followers_7d: 3}
     site: {sessions_total: 23, fb_sessions: 16, direct_sessions: 7, top_pages_28d: [/, /divorce.html, /enduring-poa.html, /epoa-check.html, /mutual-will.html]}
-    leads: {total: null, facebook: null}
+    leads: {total: 0, facebook: 0, contact: 0, lecture: 0}
