@@ -102,9 +102,9 @@
   d.addEventListener('click', function (e) {
     var a = e.target.closest('a'); if (!a) return;
     var h = a.getAttribute('href') || '';
-    if (h.indexOf('tel:') === 0) track('Contact', 'contact_click', { method: 'phone' });
-    else if (h.indexOf('wa.me/972') > -1) track('Contact', 'contact_click', { method: 'whatsapp' });
-    else if (h.indexOf('mailto:') === 0) track('Contact', 'contact_click', { method: 'email' });
+    if (h.indexOf('tel:') === 0) track('Contact', 'click_to_call', { method: 'phone' });
+    else if (h.indexOf('wa.me/972') > -1) track('Contact', 'click_on_whatsapp', { method: 'whatsapp' });
+    else if (h.indexOf('mailto:') === 0) track('Contact', 'click_email', { method: 'email' });
     else if (a.hasAttribute('data-share')) track(null, 'share', { method: a.getAttribute('data-share') });
   });
 
