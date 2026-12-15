@@ -8,29 +8,6 @@ queue:
   # ---- Campaign "השיחה שכדאי לעשות עם ההורים" (parents_talk): organic test before paid, Jan 2027 ----
   # Weeks 1-2 test the HOOK (same CTA: self-check, same format: single image). Weeks 3-4 are provisional:
   # re-check wording after the week-2 results (winning hook style), then send for approval again.
-  - slug: pt3_control
-    campaign: parents_talk
-    approved: {date: 2026-12-15, by: "ER and Ella"}
-    test: {variable: hook, variant: reframe}
-    planned_for: 2027-01-10
-    link: /epoa-check.html
-    graphic: {style: wine, kicker: "השיחה עם ההורים", title: "שליטה, לא חולשה", points: "ההורה בוחר מי יחליט בשבילו|ההורה קובע על מה ולפי מה|ההחלטה נשארת שלו"}
-    text: |
-      ייפוי כוח מתמשך הוא לא הודאה בחולשה. הוא דרך לשמור על שליטה.
-
-      כך כדאי לפתוח את השיחה עם ההורים: לדבר על שליטה, לא על חולשה. במסמך ההורה קובע בעצמו, מראש:
-
-      • מי יחליט בשבילו: מיופה כוח אחד או כמה, ומיופה כוח חלופי
-      • על מה: עניינים רכושיים, אישיים ורפואיים, או רק חלקם
-      • לפי מה: הנחיות מקדימות לגבי מגורים, טיפול וכספים
-
-      ההחלטה נשארת של ההורה. עורך הדין נפגש איתו ומוודא שהמסמך משקף את רצונו החופשי.
-
-      האם ההורה שלכם צריך ייפוי כוח מתמשך? בדיקה של 2 דקות:
-      {link}
-
-      שלחו לאחים 👇
-
   - slug: pt4_video
     campaign: parents_talk
     approved: {date: 2026-12-15, by: "ER and Ella"}
@@ -162,3 +139,4 @@ log:
   - {date: 2026-12-09, slug: mutual_will, scheduled_for: "2026-12-20 09:30 Asia/Jerusalem"}
   - {date: 2026-12-15, slug: pt1_when, campaign: parents_talk, scheduled_for: "2027-01-03 09:30 Asia/Jerusalem"}
   - {date: 2026-12-15, slug: pt2_questions, campaign: parents_talk, scheduled_for: "2027-01-06 09:30 Asia/Jerusalem"}
+  - {date: 2026-12-15, slug: pt3_control, campaign: parents_talk, scheduled_for: "2027-01-10 09:30 Asia/Jerusalem"}
