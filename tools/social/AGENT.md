@@ -10,12 +10,18 @@ Goal: one approved post per run on the business page **עו״ד אלה רגב - 
 
 1. **Repo.** Use `regev100-debug/ellaregev-site` (clone if missing). Read `content/social/plan.yml`.
 2. **Pick the post.**
-   - If `queue` has items: take the first one.
+   - If `queue` has items: take the first one. If it has `planned_for`, schedule it for that date and time (09:30)
+     instead of the next free slot, and only when that date is the next slot. If the next slot comes before it,
+     fill that slot from `backlog` as below.
+   - Campaign items (`campaign:`) follow their brief (e.g. `tools/social/campaign_parents_talk.md`). Items marked
+     `provisional: true` must be re-checked against the brief's latest results before sending; `needs_video: true`
+     needs Ella's clip, so ask ER for it, and if it isn't there, follow the brief's fallback.
+     For `carousel:` items, render the cover plus one image per entry and attach them in order.
    - Otherwise draft a new post from the first `backlog` item whose slug is not in `log` in the last 8 weeks.
      Read the linked page's content file (`content/guides/*.md` or `content/practices/*.md`) and base every
      factual statement only on it. Write in Ella's voice, first person feminine, 80–160 words, plain Hebrew,
      3 short bullets, no legal advice for a specific case, end with the link line.
-3. **Link with tracking tags** (append to the post text, on its own line):
+3. **Link with tracking tags** (on its own line: where the text has `{link}`, replace it there; otherwise append it):
    `https://ellaregev.co.il{link}?utm_source=facebook&utm_medium=social&utm_campaign=fb_posts&utm_content={slug}`
 4. **Graphic.** `pip install playwright pyyaml && playwright install chromium` if needed, then
    `python3 tools/social/render.py --style … --kicker … --title … --points "a|b|c" --out /tmp/{slug}.png`
