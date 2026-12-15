@@ -38,12 +38,12 @@
   } else { els.forEach(function (el) { el.classList.add('is-in'); }); }
 
   // ---------- testimonials carousel ----------
-  var track = d.querySelector('.quotes');
+  var qTrack = d.querySelector('.quotes');
   d.querySelectorAll('[data-q]').forEach(function (b) {
     b.addEventListener('click', function () {
-      if (!track) return;
-      var step = track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 18 : 400;
-      track.scrollBy({ left: (b.getAttribute('data-q') === 'next' ? -1 : 1) * step, behavior: 'smooth' });
+      if (!qTrack) return;
+      var step = qTrack.firstElementChild ? qTrack.firstElementChild.getBoundingClientRect().width + 18 : 400;
+      qTrack.scrollBy({ left: (b.getAttribute('data-q') === 'next' ? -1 : 1) * step, behavior: 'smooth' });
     });
   });
 
