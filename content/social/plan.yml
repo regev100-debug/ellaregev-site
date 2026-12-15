@@ -10,6 +10,7 @@ queue:
   # re-check wording after the week-2 results (winning hook style), then send for approval again.
   - slug: pt1_when
     campaign: parents_talk
+    approved: {date: 2026-12-15, by: "ER and Ella"}
     test: {variable: hook, variant: question}
     planned_for: 2027-01-03
     link: /epoa-check.html
@@ -33,6 +34,7 @@ queue:
 
   - slug: pt2_questions
     campaign: parents_talk
+    approved: {date: 2026-12-15, by: "ER and Ella"}
     test: {variable: hook, variant: checklist}
     planned_for: 2027-01-06
     link: /epoa-check.html
@@ -55,6 +57,7 @@ queue:
 
   - slug: pt3_control
     campaign: parents_talk
+    approved: {date: 2026-12-15, by: "ER and Ella"}
     test: {variable: hook, variant: reframe}
     planned_for: 2027-01-10
     link: /epoa-check.html
@@ -77,6 +80,7 @@ queue:
 
   - slug: pt4_video
     campaign: parents_talk
+    approved: {date: 2026-12-15, by: "ER and Ella"}
     test: {variable: hook, variant: video}
     planned_for: 2027-01-13
     needs_video: true   # 30-second clip of Ella; script in tools/social/campaign_parents_talk.md. Without it, swap with pt5.
