@@ -11,6 +11,7 @@ Use the built-in browser on ER's computer (load the `built-in-browser` skill fir
 |---|---|---|
 | Facebook page | business.facebook.com → page 105442464507605 → Insights / Content (תוכן) | per post published in the period: date, first line, reach, views, reactions, comments, shares, link clicks; page followers (net new) |
 | Google Analytics 4 | analytics.google.com → property ellaregev.co.il (G-8KC5F67YVM) → Reports → Acquisition → Traffic acquisition; add secondary dimension "Session manual ad content" (utm_content) and filter source = facebook | sessions, engaged sessions, avg engagement time per utm_content (= post slug); also total site sessions and top 5 pages |
+| Self-check completions | GA4 → Reports → Engagement → Events → `self_check_complete`; add secondary dimension "Session manual ad content" (utm_content) | completions per post slug, plus the week's total (and sessions on /epoa-check.html, for the completion rate) |
 | Leads | app.netlify.com → project ellaregev → Forms → contact + lecture → submissions in period | count only, and the utm_source / utm_content hidden fields. **Never copy names, phones, emails or message text into the report.** |
 | Post log | `content/social/plan.yml` → `log` | which slug was scheduled when |
 
@@ -21,7 +22,10 @@ Say this once in the report so Ella isn't confused by the gap.
 
 - Per post: reach → link clicks (click rate) → site sessions → leads. Name the best and the weakest post and why
   (topic, opening line, graphic style, day/time).
-- Compare with previous weeks from `content/social/metrics.yml` (append this week's numbers there).
+- Compare with previous weeks from `content/social/metrics.yml` (append this week's numbers there, including
+  `self_check_completions` per post and in total).
+- **Campaign `parents_talk` (Jan 2027):** follow `tools/social/campaign_parents_talk.md`. Per post: link clicks per
+  1,000 views and self-check completions. After week 2, name the winning hook so posts 5–8 can be rewritten.
 - 2–3 concrete suggestions for the next posts: opening line, topic, format, call to action. Keep within Israel Bar
   advertising rules (no promises, no superlatives, no client details).
 - **Ready for paid campaigns?** Track these signals and say which are met:

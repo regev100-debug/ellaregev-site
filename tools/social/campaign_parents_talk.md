@@ -28,11 +28,11 @@ Every post ends with a share prompt ("שלחו לאחים"), because shares are 
 ## Measurement (weekly report, `tools/social/REPORT.md`)
 
 - **Primary:** link clicks per 1,000 views, per post (`utm_content` = slug). Baseline from new_site: ~9. Target: 15+.
-- **Self-check completions:** not tracked yet. Needs a `check_complete` event in `static/assets/js/check.js`
-  (a site change, which triggers a Netlify build). Without it, use sessions on /epoa-check.html.
+- **Self-check completions:** GA4 event `self_check_complete` (also sent to Meta as custom event
+  `SelfCheckComplete`), per post via utm_content. Counts only visitors who accepted cookies.
 - **Also:** shares, new followers, leads (form, WhatsApp, calls).
 
-**Ready for paid when:** one hook and one format clearly win; completions are tracked; the page-engagement
+**Ready for paid when:** one hook and one format clearly win; completions show up in the report; the page-engagement
 audience is a few hundred people.
 
 ## Video script for pt4 (Ella to camera, ~30 seconds)

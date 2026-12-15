@@ -35,8 +35,10 @@
     out.innerHTML = tpl.innerHTML;
     var h = out.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    // Generic completion signal only (no answers, no result) — counted only if the visitor accepted analytics.
+    // Generic completion signal only (no answers, no result) — counted only if the visitor accepted analytics
+    // (gtag/fbq exist only after consent). Meta gets a custom event so a "completed the check" audience can be built.
     try { if (window.gtag) window.gtag('event', 'self_check_complete'); } catch (err) {}
+    try { if (window.fbq) window.fbq('trackCustom', 'SelfCheckComplete'); } catch (err) {}
   });
 
   form.addEventListener('reset', function () {
