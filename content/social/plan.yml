@@ -8,30 +8,6 @@ queue:
   # ---- Campaign "השיחה שכדאי לעשות עם ההורים" (parents_talk): organic test before paid, Jan 2027 ----
   # Weeks 1-2 test the HOOK (same CTA: self-check, same format: single image). Weeks 3-4 are provisional:
   # re-check wording after the week-2 results (winning hook style), then send for approval again.
-  - slug: pt1_when
-    campaign: parents_talk
-    approved: {date: 2026-12-15, by: "ER and Ella"}
-    test: {variable: hook, variant: question}
-    planned_for: 2027-01-03
-    link: /epoa-check.html
-    graphic: {style: wine, kicker: "ייפוי כוח מתמשך", title: "מתי לדבר על זה עם ההורים?", points: "כל עוד ההורה כשיר ומבין|6 שאלות קצרות, תשובה מיידית|התשובות לא נשמרות ולא נשלחות"}
-    text: |
-      מתי הזמן הנכון לדבר עם ההורים על ייפוי כוח מתמשך?
-
-      התשובה הקצרה: עוד לפני שיש בזה צורך.
-
-      ייפוי כוח מתמשך אפשר לערוך רק כל עוד האדם כשיר ומבין את משמעות המסמך. כשמופיעים סימנים ראשונים של ירידה קוגניטיבית, השאלה אם עוד ניתן לערוך אותו הופכת מורכבת.
-
-      הכנתי בדיקה קצרה שעוזרת להבין איפה אתם עומדים:
-      • 6 שאלות קצרות
-      • תשובה מיידית
-      • התשובות לא נשמרות ולא נשלחות
-
-      לבדיקה של 2 דקות:
-      {link}
-
-      מכירים אחים או חברים שמתלבטים בזה? שלחו להם 👇
-
   - slug: pt2_questions
     campaign: parents_talk
     approved: {date: 2026-12-15, by: "ER and Ella"}
@@ -207,3 +183,4 @@ log:
   - {date: 2026-12-09, slug: epoa, scheduled_for: "2026-12-13 09:30 Asia/Jerusalem"}
   - {date: 2026-12-09, slug: lectures, scheduled_for: "2026-12-16 09:30 Asia/Jerusalem"}
   - {date: 2026-12-09, slug: mutual_will, scheduled_for: "2026-12-20 09:30 Asia/Jerusalem"}
+  - {date: 2026-12-15, slug: pt1_when, campaign: parents_talk, scheduled_for: "2027-01-03 09:30 Asia/Jerusalem"}
