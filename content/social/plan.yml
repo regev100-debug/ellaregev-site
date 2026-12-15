@@ -8,29 +8,6 @@ queue:
   # ---- Campaign "השיחה שכדאי לעשות עם ההורים" (parents_talk): organic test before paid, Jan 2027 ----
   # Weeks 1-2 test the HOOK (same CTA: self-check, same format: single image). Weeks 3-4 are provisional:
   # re-check wording after the week-2 results (winning hook style), then send for approval again.
-  - slug: pt2_questions
-    campaign: parents_talk
-    approved: {date: 2026-12-15, by: "ER and Ella"}
-    test: {variable: hook, variant: checklist}
-    planned_for: 2027-01-06
-    link: /epoa-check.html
-    graphic: {style: cream, kicker: "השיחה עם ההורים", title: "3 שאלות לשאול את ההורים השבוע", points: "איפה הם רוצים לגור?|מי ינהל את החשבונות?|אילו טיפולים חשובים להם?"}
-    text: |
-      3 שאלות ששווה לשאול את ההורים, עוד לפני שמדברים על מסמכים:
-
-      • איפה הם רוצים לגור?
-      • מי ינהל את החשבונות?
-      • אילו טיפולים רפואיים חשובים להם, ואילו לא מקובלים עליהם?
-
-      התשובות האלה הן הבסיס לייפוי כוח מתמשך: מסמך שבו ההורה קובע בעצמו מי יחליט בשבילו ואיך, במקום שבית משפט יחליט.
-
-      טיפ: כדאי לשתף בשיחה את כל האחים. שקיפות מצמצמת חשדות ומחלוקות בהמשך.
-
-      רוצים לבדוק אם ההורה שלכם צריך ייפוי כוח מתמשך? בדיקה של 2 דקות:
-      {link}
-
-      שלחו לאחים 👇
-
   - slug: pt3_control
     campaign: parents_talk
     approved: {date: 2026-12-15, by: "ER and Ella"}
@@ -184,3 +161,4 @@ log:
   - {date: 2026-12-09, slug: lectures, scheduled_for: "2026-12-16 09:30 Asia/Jerusalem"}
   - {date: 2026-12-09, slug: mutual_will, scheduled_for: "2026-12-20 09:30 Asia/Jerusalem"}
   - {date: 2026-12-15, slug: pt1_when, campaign: parents_talk, scheduled_for: "2027-01-03 09:30 Asia/Jerusalem"}
+  - {date: 2026-12-15, slug: pt2_questions, campaign: parents_talk, scheduled_for: "2027-01-06 09:30 Asia/Jerusalem"}
