@@ -133,7 +133,7 @@
         .then(function (r) { if (!r.ok) throw new Error(r.status); })
         .then(function () {
           form.reset(); msg.className = 'form-msg is-ok'; msg.textContent = 'תודה! הפנייה התקבלה ונחזור אליך בהקדם.';
-          track('Lead', 'generate_lead', {});
+          track('Lead', 'generate_lead', { form_type: form.getAttribute('name') === 'lecture' ? 'lecture' : 'consultation' });
         })
         .catch(function () {
           msg.className = 'form-msg is-err';

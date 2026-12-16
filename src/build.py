@@ -103,6 +103,10 @@ def faq_schema(faq):
     strip = lambda h: re.sub(r"<[^>]+>","",h).strip()
     return {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":strip(a)}} for q,a in faq]}
 
+# Pages whose address alone reveals a sensitive personal situation (family-law dispute, medical directives).
+# The Meta Pixel always sends the page URL, so it is not loaded on these pages at all. GA4 still measures them.
+NO_PIXEL = {"divorce.html","custody.html","alimony.html","relocation.html","property.html","mediation.html","advance-directives.html"}
+
 def head(path, title, desc, schema_nodes, og_type="website", og_img="assets/img/og.png", robots="index,follow,max-image-preview:large", canonical=None, extra_meta=""):
     if not any(n.get("@id") == SITE + "/#ella" for n in schema_nodes):
         schema_nodes = schema_nodes + [person_schema()]
@@ -133,7 +137,7 @@ def head(path, title, desc, schema_nodes, og_type="website", og_img="assets/img/
 <link rel="preload" href="assets/fonts/assistant-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={VER}">
 <script type="application/ld+json">{graph}</script>
-<meta name="site-cfg" data-pixel="{esc(META_PIXEL_ID)}" data-ga4="{esc(GA4_ID)}">
+<meta name="site-cfg" data-pixel="{"" if path in NO_PIXEL else esc(META_PIXEL_ID)}" data-ga4="{esc(GA4_ID)}">
 </head>
 <body>
 <a class="skip" href="#main">דלג לתוכן הראשי</a>
@@ -751,13 +755,50 @@ def notfound():
     body = page_hero(p, [("index.html","דף הבית"),(p,"העמוד לא נמצא")], "העמוד לא נמצא", "ייתכן שהעמוד הועבר במסגרת חידוש האתר. אפשר לחזור לדף הבית או לעבור לתחומי ההתמחות.") + '<section class="section"><div class="wrap btn-row"><a class="btn" href="index.html">לדף הבית</a><a class="btn btn--ghost" href="practice-areas.html">תחומי התמחות</a></div></section>'
     write(p, head(p, "העמוד לא נמצא | עו״ד אלה רגב", "העמוד לא נמצא.", [org_schema()]).replace('content="index,follow,max-image-preview:large"','content="noindex"').replace('href="assets/','href="/assets/').replace('src="assets/','src="/assets/') + header(p) + body + footer())
 
+def git_date(*paths):
+    """Last commit date (YYYY-MM-DD) touching any of the given paths; None if git history is unavailable."""
+    import subprocess
+    try:
+        out = subprocess.run(["git","log","-1","--format=%cs","--",*paths], cwd=ROOT, capture_output=True, text=True, timeout=20).stdout.strip()
+        return out or None
+    except Exception:
+        return None
+
+def page_lastmod(p):
+    """lastmod = when the page's own content last changed (not the build date)."""
+    slug = p[:-5]
+    for g in GUIDES:
+        if g["slug"] == slug: return g["updated"]
+    if p in LEGAL_UPDATED:
+        d, m, y = LEGAL_UPDATED[p].split("."); return f"{y}-{m}-{d}"
+    src = {"index.html": ["content/settings/home.yml","content/settings/testimonials.yml"],
+           "about.html": ["content/pages/about.md"],
+           "lectures.html": ["content/settings/lectures.yml"],
+           "testimonials.html": ["content/settings/testimonials.yml"],
+           "contact.html": ["content/settings/office.yml"],
+           "epoa-check.html": ["static/assets/js/check.js"],
+           "practice-areas.html": ["content/practices"],
+           "guides.html": ["content/guides"]}.get(p) or ([f"content/practices/{slug}.md"] if any(x["slug"] == slug for x in PRACTICES) else ["src/build.py"])
+    return git_date(*src) or TODAY
+
 def seo_files():
     pages = ["index.html","about.html","practice-areas.html"] + [x["slug"]+".html" for x in PRACTICES] + ["guides.html", "epoa-check.html", "lectures.html"] + GUIDE_PAGES + ["testimonials.html","contact.html","accessibility.html","privacy.html"]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-        f'  <url><loc>{url(p)}</loc><lastmod>{TODAY}</lastmod><priority>{"1.0" if p=="index.html" else ("0.9" if p in [x["slug"]+".html" for x in PRACTICES] else ("0.8" if p in GUIDE_PAGES or p in ("guides.html","lectures.html") else "0.6"))}</priority></url>\n' for p in pages) + "</urlset>\n"
+        f'  <url><loc>{url(p)}</loc><lastmod>{page_lastmod(p)}</lastmod></url>\n' for p in pages) + "</urlset>\n"
     write("sitemap.xml", sm)
-    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")
+    # Owner decision 16.12.2026: allow search, assistant, ads AND training crawlers (OpenAI, Google, Perplexity, Bing).
+    bots = ["OAI-SearchBot","ChatGPT-User","OAI-AdsBot","GPTBot","Googlebot","Google-Extended","Bingbot","PerplexityBot","Perplexity-User","ClaudeBot","Claude-SearchBot","Applebot","Applebot-Extended"]
+    rules = "Allow: /\nDisallow: /thanks.html\nDisallow: /admin/\n"
+    write("robots.txt", "".join(f"User-agent: {b}\n" for b in bots) + rules + "\nUser-agent: *\n" + rules + f"\nSitemap: {SITE}/sitemap.xml\n")
     # Netlify: redirects from the old Webydo URLs (preserves Google rankings) + apex->www
+    # llms.txt — experimental convention (not an official OpenAI/Google requirement). Built only from published site data.
+    lines = [f"# {FULLNAME}", "",
+             f"> משרד עורכת דין ומגשרת בירושלים, עו״ד אלה רגב (עורכת דין משנת {LAWYER_SINCE}). דיני משפחה, צוואות וירושות, ייפוי כוח מתמשך, גישור, והרצאות לארגונים.", "",
+             f"- טלפון: {PHONE}", f"- כתובת: {STREET}, {CITY}", f"- אתר: {SITE}/", "",
+             "## תחומי עיסוק", ""] + [f"- [{x['nav']}]({url(x['slug']+'.html')})" for x in PRACTICES] + \
+            ["", "## מדריכים", ""] + [f"- [{g['title'].split('|')[0].strip()}]({url(g['slug']+'.html')})" for g in GUIDES if not g.get("draft")] + \
+            ["", "## עוד", "", f"- [אודות עו״ד אלה רגב]({url('about.html')})", f"- [הרצאות לארגונים]({url('lectures.html')})", f"- [יצירת קשר]({url('contact.html')})", ""]
+    write("llms.txt", "\n".join(lines))
     write("_redirects", f"""# Old site URLs -> new pages (301 keeps search rankings)
 /תחומי_התמחות.html      /practice-areas.html   301
 /%D7%AA%D7%97%D7%95%D7%9E%D7%99_%D7%94%D7%AA%D7%9E%D7%97%D7%95%D7%AA.html  /practice-areas.html  301
