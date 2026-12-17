@@ -5,6 +5,27 @@
 # log:     what was scheduled (date, slug). Never repeat a slug within 8 weeks.
 
 queue:
+  - slug: epoa_vs_guardianship
+    approved: {date: 2026-12-17, by: "ER and Ella"}
+    planned_for: 2026-12-23
+    link: /epoa-vs-guardianship.html
+    graphic: {style: wine, kicker: "ייפוי כוח מתמשך או אפוטרופסות", title: "מי יחליט כשההורה כבר לא יוכל?", points: "בייפוי כוח: מי שההורה בחר מראש|באפוטרופסות: מי שבית המשפט ממנה|ייפוי כוח עורכים רק כל עוד כשירים"}
+    text: |
+      מי יחליט עבור ההורים אם יום אחד הם כבר לא יוכלו להחליט בעצמם?
+
+      יש שני מסלולים עיקריים, וההבדל ביניהם גדול:
+
+      • ייפוי כוח מתמשך: ההורה בוחר מראש, כל עוד הוא כשיר, מי יחליט בשבילו ולפי אילו הנחיות
+      • אפוטרופסות: בית המשפט ממנה את מקבל ההחלטות, אחרי שהיכולת להחליט כבר נפגעה, ומפקח עליו
+      • ומי שעדיין מסוגל להחליט, אבל זקוק לעזרה: אפשר למנות תומך בקבלת החלטות, וההחלטה נשארת שלו
+
+      במרבית המקרים, ייפוי כוח מתמשך שנכנס לתוקף חוסך את הצורך במינוי אפוטרופוס בעניינים שנקבעו בו.
+
+      ריכזתי במדריך קצר את ההבדלים, וגם מה עושים כשכבר מאוחר:
+      {link}
+
+      שלחו לאחים 👇
+
   # ---- Campaign "השיחה שכדאי לעשות עם ההורים" (parents_talk): organic test before paid, Jan 2027 ----
   # Weeks 1-2 test the HOOK (same CTA: self-check, same format: single image). Weeks 3-4 are provisional:
   # re-check wording after the week-2 results (winning hook style), then send for approval again.
@@ -117,7 +138,6 @@ queue:
 
 
 backlog:
-  - {slug: epoa_vs_guardianship, link: /epoa-vs-guardianship.html, angle: "ייפוי כוח מתמשך או אפוטרופסות: מי מחליט, ומה ההבדל המעשי"}
   - {slug: epoa_process, link: /epoa-process.html, angle: "איך עורכים ייפוי כוח מתמשך: השלבים, בקצרה"}
   - {slug: advance_directives, link: /advance-directives.html, angle: "הנחיות מקדימות: איך מבטיחים שהרצונות שלכם יכובדו"}
   - {slug: write_a_will, link: /how-to-write-a-will.html, angle: "איך כותבים צוואה תקפה: סוגי צוואות וטעויות נפוצות"}
