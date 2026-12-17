@@ -7,3 +7,17 @@ weeks:
     page: {views_7d: 1748, viewers_7d: 1006, interactions_7d: 111, link_clicks_7d: 15, page_visits_7d: 17, new_followers_7d: 3}
     site: {sessions_total: 23, fb_sessions: 16, direct_sessions: 7, top_pages_28d: [/, /divorce.html, /enduring-poa.html, /epoa-check.html, /mutual-will.html]}
     leads: {total: 0, facebook: 0, contact: 0, lecture: 0}
+  - week: 2026-12-10..2026-12-16
+    status: complete  # lectures had <1 day of data; GA4 for 12-16 may still settle. No new Netlify submissions (only the 2026-12-02 internal test exists, excluded)
+    # click_rate_pct = link clicks / viewers (as in week 1); clicks_per_1000_views is the parents_talk metric
+    posts:
+      - {slug: epoa, date: 2026-12-13, views: 97, viewers: 55, interactions: 4, reactions: 2, comments: 0, shares: 2, link_clicks: 3, click_rate_pct: 5.45, clicks_per_1000_views: 30.9, sessions: 3, sessions_tagged: 3, engaged_sessions: 1, self_check_completions: 0, leads: 0}
+      - {slug: untitled_photo, date: 2026-12-13, note: "photo without text, 10:44, not from plan.yml", views: 20, viewers: 16, interactions: 2, reactions: 2, comments: 0, shares: 1, link_clicks: null, sessions: 0, self_check_completions: 0, leads: 0}
+      - {slug: lectures, date: 2026-12-16, views: 31, viewers: 22, interactions: 3, reactions: 3, comments: 0, shares: 0, link_clicks: 0, click_rate_pct: 0, clicks_per_1000_views: 0, sessions: 0, sessions_tagged: 0, self_check_completions: 0, leads: 0}
+    earlier_posts_cumulative:
+      - {slug: new_site, views: 1929, viewers: 936, interactions: 30, link_clicks: 16, clicks_per_1000_views: 8.3}
+    page: {views_7d: 415, viewers_7d: 175, interactions_7d: 20, link_clicks_7d: 4, page_visits_7d: 12, new_followers_7d: 0}
+    site: {sessions_total: 15, fb_sessions: 6, fb_sessions_tagged: 3, fb_sessions_referral: 3, direct_sessions: 8, google_organic_sessions: 1, engaged_sessions: 7, epoa_check_views: 1, contact_clicks: 2, top_pages_7d: [/, /epoa-for-parents.html, /about.html, /contact.html, /divorce.html]}  # contact_clicks: both direct traffic, may be internal testing
+    self_check_completions: 0
+    leads: {total: 0, facebook: 0, contact: 0, lecture: 0}
+    totals_28d: {sessions: 39, fb_sessions: 22, leads: 0}  # 2026-11-19..2026-12-16
