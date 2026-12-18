@@ -87,14 +87,24 @@ def org_schema():
       "address": {"@type":"PostalAddress","streetAddress": STREET,"addressLocality": CITY,"addressRegion":"ירושלים","addressCountry":"IL"},
       "areaServed": [{"@type":"City","name":"ירושלים"},{"@type":"AdministrativeArea","name":"מחוז ירושלים"}],
       "knowsLanguage": ["he"],
-      "founder": {"@id": SITE + "/#ella"},
+      "founder": {"@id": SITE + "/#ella"}, "employee": {"@id": SITE + "/#ella"},
+      "hasOfferCatalog": {"@type":"OfferCatalog","name":"תחומי עיסוק","itemListElement":[{"@type":"Offer","itemOffered":{"@id": url(x["slug"]+".html") + "#service"}} for x in PRACTICES]},
       "sameAs": [FACEBOOK],
       "knowsAbout": [p["nav"] for p in PRACTICES],
       **({"openingHoursSpecification": [{"@type":"OpeningHoursSpecification","dayOfWeek":DAYS[d],"opens":o,"closes":c} for d,o,c in OPENING_HOURS]} if OPENING_HOURS else {}),
     }
 def person_schema():
-    return {"@type":"Person","@id": SITE + "/#ella","name":"אלה רגב","jobTitle":"עורכת דין ומגשרת",
-            "worksFor":{"@id":ORG_ID},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת תל אביב"},
+    # Facts confirmed by Ella 18.12.2026; each one is also stated on about.html.
+    bar = {"@type":"Organization","name":"לשכת עורכי הדין בישראל","alternateName":"Israel Bar Association"}
+    return {"@type":"Person","@id": SITE + "/#ella","name":"אלה רגב","alternateName":["עו״ד אלה רגב","Ella Regev"],
+            "jobTitle":"עורכת דין ומגשרת","worksFor":{"@id":ORG_ID},
+            "alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת תל אביב","alternateName":"Tel Aviv University"},
+            "memberOf": bar, "knowsLanguage":["he"],
+            "knowsAbout":[p["nav"] for p in PRACTICES] + ["הרצאות לארגונים בנושא ייפוי כוח מתמשך וצוואות"],
+            "hasCredential":[
+              {"@type":"EducationalOccupationalCredential","credentialCategory":"רישיון עריכת דין","name":f"עורכת דין מוסמכת משנת {LAWYER_SINCE}","recognizedBy":bar,"dateCreated":str(LAWYER_SINCE)},
+              {"@type":"EducationalOccupationalCredential","credentialCategory":"הסמכה","name":"מוסמכת בגישור כללי ובגישור משפחה"},
+              {"@type":"EducationalOccupationalCredential","credentialCategory":"הסמכה","name":"מוסמכת לעריכת ייפוי כוח מתמשך"}],
             "image": SITE + "/" + PORTRAIT, "url": SITE + "/about.html"}
 def crumbs_schema(items):
     return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":url(p)} for i,(p,n) in enumerate(items)]}
@@ -363,7 +373,8 @@ def practice(x):
 {guide_cards_section(p)}
 {cta_band()}'''
     schema = [org_schema(), crumbs_schema(crumbs), faq_schema(x["faq"]),
-              {"@type":"Service","name":x["h1"],"serviceType":x["nav"],"provider":{"@id":ORG_ID},"areaServed":{"@type":"City","name":"ירושלים"},"url":url(p),"description":x["desc"]}]
+              {"@type":"Service","@id":url(p)+"#service","name":x["h1"],"serviceType":x["nav"],"provider":{"@id":ORG_ID},
+               **({"subjectOf":[{"@id":url(g["slug"]+".html")+"#article"} for g in GUIDES if g["cluster"] == cluster_of(p)]} if cluster_of(p) else {}),"areaServed":{"@type":"City","name":"ירושלים"},"url":url(p),"description":x["desc"]}]
     write(p, head(p, x["title"], x["desc"], schema, "article", og_img=og_path(p)) + header(p) + body + footer())
 
 # ---------------- guides (SEO content cluster) ----------------
@@ -440,7 +451,7 @@ def guide(g):
  <div class="section-head"><div><p class="eyebrow">עוד בנושא</p><h2 id="rel-h">מדריכים נוספים</h2></div><a class="btn btn--ghost" href="{cl["pillar"]}">{cl["name"]}</a></div>
  <div class="cards cards--3">{related}</div></div></section>
 {cta_band()}'''
-    article = {"@type":"Article","headline":g["h1"],"description":g["desc"],"inLanguage":"he-IL",
+    article = {"@type":"Article","@id":url(p)+"#article","headline":g["h1"],"reviewedBy":{"@id":SITE+"/#ella"},"description":g["desc"],"inLanguage":"he-IL",
                "datePublished":g["date"],"dateModified":g["updated"],"mainEntityOfPage":url(p),
                "image":SITE+"/"+og_path(p),"author":{"@id":SITE+"/#ella"},"publisher":{"@id":ORG_ID},
                "about":cl["name"],"isPartOf":{"@id":SITE+"/guides.html"}}
