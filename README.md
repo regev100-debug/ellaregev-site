@@ -29,3 +29,10 @@ Share images for new pages: serve `dist` on :8765, `python3 src/og_pages.py`, co
 
 ## Netlify
 Build command and publish folder are in `netlify.toml`. Each production deploy (each CMS "publish") uses 15 credits; the free plan has 300/month. Drafts/previews are free.
+
+## AI discovery (GEO)
+
+- `robots.txt` explicitly allows search, assistant, ads and training crawlers (owner decision 16.12.2026).
+- `llms.txt` is generated from published content only (experimental convention).
+- Structured data: Person `/#ella` (credentials, membership), LegalService `/#office` (offer catalog), Service `<page>#service` ↔ Article `<guide>#article`.
+- Meta Pixel is not loaded on pages listed in `NO_PIXEL` (src/build.py).
