@@ -21,3 +21,18 @@ weeks:
     self_check_completions: 0
     leads: {total: 0, facebook: 0, contact: 0, lecture: 0}
     totals_28d: {sessions: 39, fb_sessions: 22, leads: 0}  # 2026-11-19..2026-12-16
+  - week: 2026-12-17..2026-12-23
+    status: complete  # holiday week. Approved epoa_vs_guardianship (planned 12-23) was never scheduled: not in plan.yml log, not on the page or in the Meta planner. No new Netlify submissions (only the 2026-12-02 internal test, excluded)
+    posts:
+      - {slug: mutual_will, date: 2026-12-20, views: 135, viewers: 58, interactions: 4, reactions: 1, comments: 0, shares: 3, link_clicks: 0, click_rate_pct: 0, clicks_per_1000_views: 0, sessions: 0, sessions_tagged: 0, self_check_completions: 0, leads: 0}  # tagged link verified present in the live post; /mutual-will.html had 0 views in GA4
+    earlier_posts_cumulative:
+      - {slug: new_site, views: 1964, viewers: 950, interactions: 30, link_clicks: 19, clicks_per_1000_views: 9.7}
+      - {slug: epoa, views: 123, viewers: 66, interactions: 4, link_clicks: 3, clicks_per_1000_views: 24.4}
+      - {slug: lectures, views: 70, viewers: 36, interactions: 7, link_clicks: 0}
+      - {slug: untitled_photo, views: 32, viewers: 18, interactions: 2}
+    page: {views_7d: 444, viewers_7d_sum_of_daily: 105, interactions_7d: 16, link_clicks_7d: 3, page_visits_7d: 20, new_followers_7d: 0}  # the 3 link clicks were on new_site (16->19)
+    site: {sessions_total: 6, fb_sessions: 1, direct_sessions: 3, google_organic_sessions: 2, engaged_sessions: 3, page_views: 11, epoa_check_views: 0, contact_clicks: 0, top_pages_7d: [/, /about.html, /enduring-poa.html, /practice-areas.html, /testimonials.html]}  # fb session on 12-18 (before mutual_will); utm_content breakdown not read (GA4 dimension picker did not load)
+    self_check_completions: 0
+    leads: {total: 0, facebook: 0, contact: 0, lecture: 0}
+    totals_28d: {sessions_approx: 44, fb_sessions_approx: 23, leads: 0}  # sum of weekly rows 12-03..12-23; 11-26..12-02 pre-launch, negligible
+    readiness: {posts_published: 5, topic_click_rate_2_posts: false, fb_leads_total: 0, business_portfolio: true, domain_verification: unknown}
