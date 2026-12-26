@@ -5,28 +5,6 @@
 # log:     what was scheduled (date, slug). Never repeat a slug within 8 weeks.
 
 queue:
-  - slug: mediation
-    approved: null   # awaiting ER and Ella (drafted 2026-12-26)
-    planned_for: 2026-12-30
-    link: /mediation.html
-    graphic: {style: cream, kicker: "גישור גירושין", title: "גירושין בהסכמה: איך עובד גישור?", points: "בני הזוג מחליטים, לא שופט|פחות עימות, תקשורת הורית טובה יותר|הליך וולונטרי וחסוי"}
-    text: |
-      גירושין לא חייבים להתנהל כמאבק בבית המשפט.
-
-      בגישור, בני הזוג בונים יחד את ההסדרים שלהם. ההסכמות מנוסחות להסכם גירושין, שמוגש לאישור בית המשפט לענייני משפחה או בית הדין הרבני.
-
-      מה גישור יכול לתת:
-      • שליטה: בני הזוג מחליטים, לא שופט
-      • הילדים: פחות עימות, ותקשורת הורית טובה יותר להמשך
-      • פרטיות: ההליך חסוי, ומה שנאמר בגישור נשאר בגישור
-
-      וחשוב לדעת: כשיש אלימות, איומים או פערי כוח משמעותיים, גישור לרוב אינו הדרך הנכונה.
-
-      אני עורכת דין ומגשרת מוסמכת בגישור משפחה. באתר הסברתי איך עובד הגישור ומתי הוא לא מתאים:
-      {link}
-
-      מכירים מישהו שזה יכול לעזור לו? שתפו 👇
-
   # ---- Campaign "השיחה שכדאי לעשות עם ההורים" (parents_talk): organic test before paid, Jan 2027 ----
   # Weeks 1-2 test the HOOK (same CTA: self-check, same format: single image). Weeks 3-4 are provisional:
   # re-check wording after the week-2 results (winning hook style), then send for approval again.
@@ -161,3 +139,4 @@ log:
   - {date: 2026-12-15, slug: pt2_questions, campaign: parents_talk, scheduled_for: "2027-01-06 09:30 Asia/Jerusalem"}
   - {date: 2026-12-15, slug: pt3_control, campaign: parents_talk, scheduled_for: "2027-01-10 09:30 Asia/Jerusalem"}
   - {date: 2026-12-26, slug: epoa_vs_guardianship, scheduled_for: "2026-12-27 09:30 Asia/Jerusalem", note: "v2 rewritten from 2026-12-24 report (consequence opener, state-fee fact, concrete CTA); approved by ER and Ella 2026-12-26; replaces missed 12-23 slot"}
+  - {date: 2026-12-26, slug: mediation, scheduled_for: "2026-12-30 09:30 Asia/Jerusalem", note: "non-EPOA slot before parents_talk campaign; approved by ER and Ella 2026-12-26"}
