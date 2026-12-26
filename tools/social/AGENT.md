@@ -9,9 +9,14 @@ Goal: one approved post per run on the business page **עו״ד אלה רגב - 
 ## Run steps
 
 1. **Repo.** Use `regev100-debug/ellaregev-site` (clone if missing). Read `content/social/plan.yml`.
-2. **Pick the post.**
+2. **Find the next free slot first.** A slot is a Sunday or Wednesday, 09:30 Israel time, from today onward.
+   It is taken if any `log` entry has that `scheduled_for` date, or if a post is already under Content → Scheduled
+   in Meta Business Suite on that date (check in the built-in browser when it is available; otherwise use `log`).
+   Take the first slot that is not taken. Never prepare a post for a taken slot, and never schedule two posts on one day.
+   If the next free slot is more than 14 days away, stop quietly: nothing is needed this run.
+   Then **pick the post** for that free slot:
    - If `queue` has items: take the first one. If it has `planned_for`, schedule it for that date and time (09:30)
-     instead of the next free slot, and only when that date is the next slot. If the next slot comes before it,
+     and only when that date is the next free slot. If the next free slot comes before it,
      fill that slot from `backlog` as below.
    - Campaign items (`campaign:`) follow their brief (e.g. `tools/social/campaign_parents_talk.md`). Items marked
      `provisional: true` must be re-checked against the brief's latest results before sending; `needs_video: true`
