@@ -109,6 +109,26 @@ collections:
         fields:
           - { label: 'שאלה', name: q, widget: string }
           - { label: 'תשובה', name: a, widget: text }
+      - { label: 'תשובה קצרה (בראש העמוד)', name: short_answer, widget: text, required: false, hint: '2–3 משפטים שעונים ישירות על השאלה. מוצג בתיבה בראש העמוד.' }
+      - { label: 'למי זה מתאים', name: who_for, widget: list, required: false, field: { label: 'שורה', name: item, widget: string } }
+      - { label: 'מה להכין לפגישה', name: documents, widget: list, required: false, field: { label: 'שורה', name: item, widget: string } }
+      - label: 'טעויות נפוצות'
+        name: misconceptions
+        widget: list
+        required: false
+        summary: '{{fields.myth}}'
+        fields:
+          - { label: 'הטעות (מה אנשים חושבים)', name: myth, widget: string }
+          - { label: 'מה נכון', name: fact, widget: text }
+      - label: 'מקורות רשמיים'
+        name: sources
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
+        fields:
+          - { label: 'שם המקור', name: title, widget: string }
+          - { label: 'קישור (https://)', name: url, widget: string, pattern: ['^https://', 'קישור שמתחיל ב-https://'] }
+      - { label: 'נבדק לאחרונה', name: reviewed, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false, required: false, hint: 'התאריך שבו אלה בדקה את העמוד. מוצג בעמוד.' }
       - { label: 'סדר הופעה', name: order, widget: number, value_type: int }
 
   # ------------------------------------------------------------------ single pages & settings
@@ -168,6 +188,8 @@ collections:
           - { label: 'למה הרצאה (טקסט פתיחה)', name: intro, widget: richtext }
           - { label: 'למי זה מתאים', name: audiences, widget: list, field: { label: 'קהל', name: item, widget: string } }
           - { label: 'איך זה עובד', name: how_it_works, widget: richtext }
+          - { label: 'תשובה קצרה (בראש העמוד)', name: short_answer, widget: text, required: false, hint: '2–3 משפטים שעונים ישירות על השאלה. מוצג בתיבה בראש העמוד.' }
+          - { label: 'נבדק לאחרונה', name: reviewed, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false, required: false, hint: 'התאריך שבו אלה בדקה את העמוד. מוצג בעמוד.' }
           - label: 'נושאי הרצאות'
             name: topics
             widget: list
