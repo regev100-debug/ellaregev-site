@@ -107,6 +107,23 @@ _h = _yaml("settings/home.yml")
 HOME_FAQ = _faq(_h.get("faq"), "home.yml")
 EXTRA_TOPICS = [x for x in (_h.get("extra_topics") or []) if x]
 
+# ---------------- M3 service-page blocks (all optional) ----------------
+def _m3(m, where):
+    """Optional structured blocks: short answer, who it's for, documents, misconceptions, official sources, reviewed date."""
+    out = {"short_answer": md(m.get("short_answer")),
+           "who_for": [tok(x) for x in (m.get("who_for") or []) if x],
+           "documents": [tok(x) for x in (m.get("documents") or []) if x],
+           "misconceptions": [], "sources": [], "reviewed": str(m["reviewed"])[:10] if m.get("reviewed") else ""}
+    for i, x in enumerate(m.get("misconceptions") or []):
+        _req(x, ["myth", "fact"], f"{where} misconception #{i+1}")
+        out["misconceptions"].append((tok(x["myth"]), md(x["fact"])))
+    for i, x in enumerate(m.get("sources") or []):
+        _req(x, ["title", "url"], f"{where} source #{i+1}")
+        if not str(x["url"]).startswith("https://"):
+            raise ContentError(f"{where} source #{i+1}: url must start with https://")
+        out["sources"].append((tok(x["title"]), x["url"]))
+    return out
+
 # ---------------- about page ----------------
 _am, _ab = _front(os.path.join(C, "pages", "about.md"))
 _req(_am, ["title", "description", "h1", "lead"], "about.md")
@@ -118,7 +135,7 @@ _l = _yaml("settings/lectures.yml")
 _req(_l, ["h1", "lead", "title", "description"], "lectures.yml")
 LECT = {"h1": tok(_l["h1"]), "lead": tok(_l["lead"]), "title": tok(_l["title"]), "desc": tok(_l["description"]),
         "intro": md(_l.get("intro")).replace("<h2>", '<h2 class="mt-0">', 1), "how": md(_l.get("how_it_works")),
-        "audiences": [tok(x) for x in (_l.get("audiences") or []) if x]}
+        "audiences": [tok(x) for x in (_l.get("audiences") or []) if x], **_m3(_l, "lectures.yml")}
 LECT_TOPICS = [(x.get("icon") or "book", tok(x["title"]), tok(x.get("text") or "")) for x in (_l.get("topics") or []) if x.get("title")]
 LECT_FAQ = _faq(_l.get("faq"), "lectures.yml")
 
@@ -130,7 +147,7 @@ for f in glob.glob(os.path.join(C, "practices", "*.md")):
     _req(m, ["slug", "nav", "icon", "h1", "title", "description", "lead", "card"], where)
     PRACTICES.append({"slug": m["slug"], "order": m.get("order", 99), "icon": m["icon"], "nav": tok(m["nav"]),
                       "h1": tok(m["h1"]), "card": tok(m["card"]), "title": tok(m["title"]), "desc": tok(m["description"]),
-                      "lead": tok(m["lead"]), "body": md(body), "faq": _faq(m.get("faq"), where)})
+                      "lead": tok(m["lead"]), "body": md(body), "faq": _faq(m.get("faq"), where), **_m3(m, where)})
 PRACTICES.sort(key=lambda x: (x["order"], x["slug"]))
 
 # ---------------- guides (articles; editors can add new ones) ----------------

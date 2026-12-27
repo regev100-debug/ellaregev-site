@@ -363,3 +363,11 @@ ul{padding-inline-start:1.2em}
 /* 7-item nav: keep one line on narrower desktops */
 .nav a{white-space:nowrap}
 @media (max-width:1260px) and (min-width:1021px){.nav ul{gap:0}.nav a{padding:8px 9px;font-size:.95rem}.top-phone,.top a[href^="tel:"]:not(.btn){display:none}}
+
+/* M3 service-page blocks */
+.tldr.answer p{margin:0}
+.myths{list-style:none;padding:0;margin:0 0 24px}
+.myths>li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:10px}
+.m3-myth{font-weight:700;margin:0 0 4px;color:var(--wine)}
+.m3-fact p{display:inline;margin:0}
+.sources li{margin-bottom:.35em}

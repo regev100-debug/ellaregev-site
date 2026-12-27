@@ -347,6 +347,39 @@ def hub():
               {"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":url(x["slug"]+".html"),"name":x["nav"]} for i,x in enumerate(PRACTICES)]}]
     write(p, head(p, "תחומי התמחות | דיני משפחה, ירושה ואפוטרופסות | עו״ד אלה רגב", "גירושין, מזונות, משמורת, רכוש והסכמי ממון, גישור, רילוקיישן, צוואות וירושות, ייפוי כוח מתמשך ואפוטרופסות — משרד עו״ד אלה רגב בירושלים.", schema) + header(p) + body + footer())
 
+def reviewed_line(x):
+    if not x.get("reviewed"): return ""
+    d = datetime.date.fromisoformat(x["reviewed"]).strftime("%d.%m.%Y")
+    return f'<p class="byline">נכתב ונבדק על ידי <a href="about.html">עו״ד אלה רגב</a> · נבדק לאחרונה <time datetime="{x["reviewed"]}">{d}</time></p>'
+
+def m3_top(x):
+    out = ""
+    if x.get("short_answer"):
+        out += f'<div class="tldr answer"><p class="tldr-t">תשובה קצרה</p>{x["short_answer"]}</div>'
+    out += reviewed_line(x)
+    if x.get("who_for"):
+        out += '<h2>למי זה מתאים</h2><ul>' + "".join(f"<li>{w}</li>" for w in x["who_for"]) + '</ul>'
+    return out
+
+def m3_documents(x):
+    if not x.get("documents"): return ""
+    return '<h2>מה כדאי להכין לפגישה</h2><ul>' + "".join(f"<li>{d}</li>" for d in x["documents"]) + '</ul>'
+
+def m3_bottom(x):
+    out = ""
+    if x.get("misconceptions"):
+        out += '<h2>טעויות נפוצות</h2><ul class="myths">' + "".join(f'<li><p class="m3-myth">{m}</p><div class="m3-fact"><strong>בפועל: </strong>{f}</div></li>' for m, f in x["misconceptions"]) + '</ul>'
+    if x.get("sources"):
+        out += '<h2>מקורות רשמיים</h2><ul class="sources">' + "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{t}</a></li>' for t, u in x["sources"]) + '</ul>'
+    return out
+
+def webpage_schema(p, x):
+    if not (x.get("reviewed") or x.get("sources")): return None
+    n = {"@type":"WebPage","@id":url(p)+"#webpage","url":url(p),"inLanguage":"he-IL","isPartOf":{"@id":SITE+"/#website"}}
+    if x.get("reviewed"): n.update({"lastReviewed":x["reviewed"],"reviewedBy":{"@id":SITE+"/#ella"}})
+    if x.get("sources"): n["citation"] = [u for _, u in x["sources"]]
+    return n
+
 def practice(x):
     p = x["slug"] + ".html"
     crumbs = [("index.html","דף הבית"),("practice-areas.html","תחומי התמחות"),(p,x["nav"])]
@@ -354,9 +387,12 @@ def practice(x):
     body = page_hero(p, crumbs, x["h1"], x["lead"], "תחומי התמחות") + f'''
 <div class="wrap article">
  <article class="prose">
+  {m3_top(x)}
   {x["body"]}
+  {m3_documents(x)}
   <h2>שאלות נפוצות</h2>
   {faq_block(x["faq"])}
+  {m3_bottom(x)}
   <p class="note">המידע בעמוד זה הוא כללי ואינו מהווה ייעוץ משפטי או תחליף לו. כל מקרה נבחן לפי נסיבותיו.</p>
  </article>
  <aside class="aside" aria-label="יצירת קשר ותחומים נוספים">
@@ -375,6 +411,7 @@ def practice(x):
     schema = [org_schema(), crumbs_schema(crumbs), faq_schema(x["faq"]),
               {"@type":"Service","@id":url(p)+"#service","name":x["h1"],"serviceType":x["nav"],"provider":{"@id":ORG_ID},
                **({"subjectOf":[{"@id":url(g["slug"]+".html")+"#article"} for g in GUIDES if g["cluster"] == cluster_of(p)]} if cluster_of(p) else {}),"areaServed":{"@type":"City","name":"ירושלים"},"url":url(p),"description":x["desc"]}]
+    if webpage_schema(p, x): schema.append(webpage_schema(p, x))
     write(p, head(p, x["title"], x["desc"], schema, "article", og_img=og_path(p)) + header(p) + body + footer())
 
 # ---------------- guides (SEO content cluster) ----------------
@@ -612,6 +649,8 @@ def lectures():
     body = page_hero(p, crumbs, LECT["h1"], LECT["lead"], "לארגונים ומוסדות") + f'''
 <section class="section"><div class="wrap split split--rev">
  <div class="prose reveal">
+  {('<div class="tldr answer"><p class="tldr-t">תשובה קצרה</p>' + LECT["short_answer"] + '</div>') if LECT.get("short_answer") else ""}
+  {reviewed_line(LECT)}
   {LECT["intro"]}
   <h2>למי זה מתאים</h2>
   <ul class="pill-list">{aud}</ul>
@@ -634,6 +673,7 @@ def lectures():
               {"@type":"Service","name":"הרצאות על ייפוי כוח מתמשך וצוואות","serviceType":"הרצאות לארגונים ומוסדות","provider":{"@id":ORG_ID},
                "audience":{"@type":"Audience","audienceType":"ארגונים, מוסדות וקהילות"},"areaServed":{"@type":"City","name":"ירושלים"},"url":url(p),"description":desc,
                "about":[{"@type":"Thing","name":"ייפוי כוח מתמשך"},{"@type":"Thing","name":"צוואות"}]}]
+    if webpage_schema(p, LECT): schema.append(webpage_schema(p, LECT))
     write(p, head(p, LECT["title"], desc, schema, og_img=og_path(p)) + header(p) + body + footer())
 
 def testimonials():
