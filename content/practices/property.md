@@ -39,6 +39,7 @@ sources:
   url: https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%99%D7%97%D7%A1%D7%99_%D7%9E%D7%9E%D7%95%D7%9F_%D7%91%D7%99%D7%9F_%D7%91%D7%A0%D7%99_%D7%96%D7%95%D7%92
 - title: בקשה לאישור הסכם בין בני זוג (גירושין או ממון) — gov.il
   url: https://www.gov.il/he/service/couple-family-agreement
+reviewed: 2026-12-28
 ---
 ## חלוקת רכוש בגירושין
 

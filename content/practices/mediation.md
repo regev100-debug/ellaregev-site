@@ -38,6 +38,7 @@ sources:
   url: https://www.gov.il/he/departments/units/molsa-court-assiatance-units
 - title: בקשה לאישור הסכם בין בני זוג (גירושין או ממון) — gov.il
   url: https://www.gov.il/he/service/couple-family-agreement
+reviewed: 2026-12-28
 ---
 ## איך עובד גישור?
 

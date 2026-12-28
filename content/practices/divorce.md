@@ -58,6 +58,7 @@ sources:
   url: https://www.gov.il/he/service/filing-lawsuit-family-dispute
 - title: יחידות הסיוע שליד בתי המשפט לענייני משפחה ובתי הדין הדתיים — gov.il
   url: https://www.gov.il/he/departments/units/molsa-court-assiatance-units
+reviewed: 2026-12-28
 ---
 ## ליווי מלא: מההתלבטות ועד הגט
 
