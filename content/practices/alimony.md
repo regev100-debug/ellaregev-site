@@ -50,6 +50,7 @@ sources:
   url: https://www.gov.il/he/service/filing-lawsuit-family-dispute
 - title: בקשה לסעד דחוף לפני או בזמן תקופת עיכוב הליכים (כולל מזונות זמניים) — gov.il
   url: https://www.gov.il/he/service/request_urgent_relief_other_way_request_to_settle_dispute
+reviewed: 2026-12-29
 ---
 ## מזונות ילדים
 

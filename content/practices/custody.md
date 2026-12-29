@@ -43,6 +43,7 @@ sources:
   url: https://www.gov.il/he/departments/units/molsa-court-assiatance-units
 - title: חוק הכשרות המשפטית והאפוטרופסות, תשכ״ב–1962 (נוסח החוק)
   url: https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%9B%D7%A9%D7%A8%D7%95%D7%AA_%D7%94%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%AA_%D7%95%D7%94%D7%90%D7%A4%D7%95%D7%98%D7%A8%D7%95%D7%A4%D7%A1%D7%95%D7%AA
+reviewed: 2026-12-29
 ---
 ## משמורת, אחריות הורית וזמני שהות
 

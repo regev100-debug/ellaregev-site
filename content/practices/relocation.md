@@ -39,6 +39,7 @@ sources:
   url: https://www.gov.il/he/service/request_urgent_relief_other_way_request_to_settle_dispute
 - title: חטיפת ילדים בין-לאומית — הרשות המרכזית, משרד המשפטים (באנגלית)
   url: https://www.gov.il/en/Departments/Guides/international-dep-child-abduction
+reviewed: 2026-12-29
 ---
 ## מעבר מגורים בארץ ולחו״ל
 
