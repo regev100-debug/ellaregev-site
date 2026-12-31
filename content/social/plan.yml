@@ -120,14 +120,14 @@ queue:
       שלחו לאחים 👇
 
 
-# revisions: v2 texts for posts ALREADY SCHEDULED in Meta. Not part of `queue` (the posting agent must not schedule
+# revisions: v2 texts for posts ALREADY SCHEDULED in Meta (applied 2026-12-31). Not part of `queue` (the posting agent must not
 # them again). Apply by editing the scheduled post in Meta Business Suite only after ER and Ella approve the v2 text.
 revisions:
   - slug: pt1_when
     scheduled_for: "2027-01-03 09:30 Asia/Jerusalem"
     version: 2
     change: "CTA + link moved to lines 2-4; hook (line 1) unchanged"
-    status: awaiting_approval
+    status: applied_in_meta  # approved by ER and Ella 2026-12-31; scheduled post edited, date/time and image unchanged
     text: |
       מתי הזמן הנכון לדבר עם ההורים על ייפוי כוח מתמשך?
 
@@ -144,7 +144,7 @@ revisions:
     scheduled_for: "2027-01-06 09:30 Asia/Jerusalem"
     version: 2
     change: "CTA + link moved to lines 2-4; hook (line 1) unchanged"
-    status: awaiting_approval
+    status: applied_in_meta  # approved by ER and Ella 2026-12-31; scheduled post edited, date/time and image unchanged
     text: |
       3 שאלות ששווה לשאול את ההורים, עוד לפני שמדברים על מסמכים 👇
 
@@ -165,7 +165,7 @@ revisions:
     scheduled_for: "2027-01-10 09:30 Asia/Jerusalem"
     version: 2
     change: "CTA + link moved to lines 2-4; hook (line 1) unchanged"
-    status: awaiting_approval
+    status: applied_in_meta  # approved by ER and Ella 2026-12-31; scheduled post edited, date/time and image unchanged
     text: |
       ייפוי כוח מתמשך הוא לא הודאה בחולשה. הוא דרך לשמור על שליטה.
 
