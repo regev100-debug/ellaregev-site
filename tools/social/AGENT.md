@@ -25,7 +25,8 @@ Goal: one approved post per run on the business page **עו״ד אלה רגב - 
    - Otherwise draft a new post from the first `backlog` item whose slug is not in `log` in the last 8 weeks.
      Read the linked page's content file (`content/guides/*.md` or `content/practices/*.md`) and base every
      factual statement only on it. Write in Ella's voice, first person feminine, 80–160 words, plain Hebrew,
-     3 short bullets, no legal advice for a specific case, end with the link line.
+     3 short bullets, no legal advice for a specific case. Structure: hook (line 1), then the call to action and
+     `{link}` on lines 2–3 (links at the end got 0 clicks in Dec 2026), then the body, then a share prompt.
 3. **Link with tracking tags** (on its own line: where the text has `{link}`, replace it there; otherwise append it):
    `https://ellaregev.co.il{link}?utm_source=facebook&utm_medium=social&utm_campaign=fb_posts&utm_content={slug}`
 4. **Graphic.** `pip install playwright pyyaml && playwright install chromium` if needed, then

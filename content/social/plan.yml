@@ -10,7 +10,7 @@ queue:
   # re-check wording after the week-2 results (winning hook style), then send for approval again.
   - slug: pt4_video
     campaign: parents_talk
-    approved: {date: 2026-12-15, by: "ER and Ella"}
+    revision: {version: 2, date: 2026-12-31, change: "CTA + link moved to lines 2-3 (weekly report 2026-12-31: 4 posts in a row got 0 link clicks with the link at the end)", approved_v1: 2026-12-15, needs_reapproval: true}
     test: {variable: hook, variant: video}
     planned_for: 2027-01-13
     needs_video: true   # 30-second clip of Ella; script in tools/social/campaign_parents_talk.md. Without it, swap with pt5.
@@ -19,17 +19,18 @@ queue:
     text: |
       למה לא כדאי לחכות עם ייפוי כוח מתמשך? הסברתי בדקה 🎥
 
+      לא בטוחים אם זה הזמן? בדיקה של 2 דקות, 6 שאלות, תשובה מיידית:
+      {link}
+
       • אפשר לערוך אותו רק כל עוד האדם כשיר ומבין את משמעות המסמך
       • בלעדיו, אובדן כשירות מוביל לרוב להליך מינוי אפוטרופוס בבית המשפט
       • בייפוי כוח מתמשך ההורה קובע בעצמו מי יחליט בשבילו ואיך
-
-      לא בטוחים אם זה הזמן? בדיקה של 2 דקות, 6 שאלות, תשובה מיידית:
-      {link}
 
       שלחו לאחים 👇
 
   - slug: pt5_open_talk
     campaign: parents_talk
+    revision: {version: 2, date: 2026-12-31, change: "CTA + link moved to lines 2-3"}
     test: {variable: cta, variant: guide}
     planned_for: 2027-01-17
     provisional: true
@@ -38,18 +39,19 @@ queue:
     text: |
       איך פותחים עם ההורים שיחה על ייפוי כוח מתמשך?
 
+      כתבתי מדריך מעשי לילדים בוגרים: איך מדברים עם ההורים, מה המסמך יכול לכלול ומה קורה כשמחכים יותר מדי:
+      {link}
+
       כמה כללים שעוזרים:
       • מתחילים מהרצונות שלהם: איפה לגור, מי ינהל את החשבונות
       • משתפים את כל האחים, כדי לצמצם מחלוקות בהמשך
       • משאירים להורה את ההחלטה: זה המסמך שלו
 
-      כתבתי מדריך מעשי לילדים בוגרים: איך מדברים עם ההורים, מה המסמך יכול לכלול ומה קורה כשמחכים יותר מדי.
-      {link}
-
       שלחו לאחים 👇
 
   - slug: pt6_who_drafts
     campaign: parents_talk
+    revision: {version: 2, date: 2026-12-31, change: "CTA + link moved to lines 2-3"}
     test: {variable: cta, variant: contact}
     planned_for: 2027-01-20
     provisional: true
@@ -58,19 +60,20 @@ queue:
     text: |
       מי בכלל רשאי לערוך ייפוי כוח מתמשך?
 
+      רוצים לתאם פגישת ייעוץ? בטלפון, בוואטסאפ או בטופס באתר:
+      {link}
+
       רק עורך דין שעבר הכשרה מיוחדת מטעם האפוטרופוס הכללי, ושאין לו עניין אישי בייפוי הכוח. אני מוסמכת לכך, ומלווה את התהליך כולו:
 
       • שיחה מקדימה ובחירת מיופי הכוח
       • ניסוח ההנחיות
       • חתימה, והפקדה מקוונת אצל האפוטרופוס הכללי, ללא אגרת מדינה
 
-      רוצים לתאם פגישת ייעוץ? בטלפון, בוואטסאפ או בטופס באתר:
-      {link}
-
       מכירים מישהו שזה רלוונטי עבורו? שתפו 👇
 
   - slug: pt7_steps_carousel
     campaign: parents_talk
+    revision: {version: 2, date: 2026-12-31, change: "CTA + link moved to lines 2-3"}
     test: {variable: format, variant: carousel}
     planned_for: 2027-01-24
     provisional: true
@@ -84,18 +87,19 @@ queue:
     text: |
       ייפוי כוח מתמשך ב-4 צעדים (החליקו בתמונות)
 
+      לא בטוחים אם זה הזמן? בדיקה של 2 דקות:
+      {link}
+
       1. פגישת ייעוץ: היכרות, רצונות, ובדיקה שהממנה מבין את משמעות המסמך
       2. ניסוח: בחירת מיופי הכוח, היקף הסמכויות וההנחיות
       3. חתימה בפני עורכת הדין, והסכמת מיופי הכוח
       4. הפקדה מקוונת אצל האפוטרופוס הכללי, ללא אגרת מדינה
 
-      לא בטוחים אם זה הזמן? בדיקה של 2 דקות:
-      {link}
-
       שלחו לאחים 👇
 
   - slug: pt8_too_late
     campaign: parents_talk
+    revision: {version: 2, date: 2026-12-31, change: "CTA + link moved to lines 2-3"}
     test: {variable: format, variant: single_image}
     planned_for: 2027-01-27
     provisional: true
@@ -104,17 +108,79 @@ queue:
     text: |
       ומה אם כבר מאוחר לייפוי כוח מתמשך?
 
+      כדאי לבדוק מוקדם. בדיקה של 2 דקות:
+      {link}
+
       אם ההורה כבר אינו מסוגל להבין את משמעות המסמך, אין מנוס בדרך כלל מאחת החלופות:
 
       • אפוטרופסות: מינוי על ידי בית המשפט, כשאין ייפוי כוח מתמשך ויש צורך בכך
       • תומך בקבלת החלטות: אדם שמסייע לקבל החלטות, כשהאדם עדיין מסוגל להחליט בעצמו
       • כשמופיעים סימנים ראשונים, לעיתים נדרשת חוות דעת רפואית כדי לבדוק אם עוד אפשר לערוך את המסמך
 
-      לכן כדאי לבדוק מוקדם. בדיקה של 2 דקות:
+      שלחו לאחים 👇
+
+
+# revisions: v2 texts for posts ALREADY SCHEDULED in Meta. Not part of `queue` (the posting agent must not schedule
+# them again). Apply by editing the scheduled post in Meta Business Suite only after ER and Ella approve the v2 text.
+revisions:
+  - slug: pt1_when
+    scheduled_for: "2027-01-03 09:30 Asia/Jerusalem"
+    version: 2
+    change: "CTA + link moved to lines 2-4; hook (line 1) unchanged"
+    status: awaiting_approval
+    text: |
+      מתי הזמן הנכון לדבר עם ההורים על ייפוי כוח מתמשך?
+
+      בדיקה של 2 דקות שעוזרת להבין איפה אתם עומדים (6 שאלות, תשובה מיידית, התשובות לא נשמרות ולא נשלחות):
       {link}
+
+      התשובה הקצרה: עוד לפני שיש בזה צורך.
+
+      ייפוי כוח מתמשך אפשר לערוך רק כל עוד האדם כשיר ומבין את משמעות המסמך. כשמופיעים סימנים ראשונים של ירידה קוגניטיבית, השאלה אם עוד ניתן לערוך אותו הופכת מורכבת.
+
+      מכירים אחים או חברים שמתלבטים בזה? שלחו להם 👇
+
+  - slug: pt2_questions
+    scheduled_for: "2027-01-06 09:30 Asia/Jerusalem"
+    version: 2
+    change: "CTA + link moved to lines 2-4; hook (line 1) unchanged"
+    status: awaiting_approval
+    text: |
+      3 שאלות ששווה לשאול את ההורים, עוד לפני שמדברים על מסמכים 👇
+
+      רוצים לבדוק קודם אם ההורה שלכם צריך ייפוי כוח מתמשך? בדיקה של 2 דקות:
+      {link}
+
+      • איפה הם רוצים לגור?
+      • מי ינהל את החשבונות?
+      • אילו טיפולים רפואיים חשובים להם, ואילו לא מקובלים עליהם?
+
+      התשובות האלה הן הבסיס לייפוי כוח מתמשך: מסמך שבו ההורה קובע בעצמו מי יחליט בשבילו ואיך, במקום שבית משפט יחליט.
+
+      טיפ: כדאי לשתף בשיחה את כל האחים. שקיפות מצמצמת חשדות ומחלוקות בהמשך.
 
       שלחו לאחים 👇
 
+  - slug: pt3_control
+    scheduled_for: "2027-01-10 09:30 Asia/Jerusalem"
+    version: 2
+    change: "CTA + link moved to lines 2-4; hook (line 1) unchanged"
+    status: awaiting_approval
+    text: |
+      ייפוי כוח מתמשך הוא לא הודאה בחולשה. הוא דרך לשמור על שליטה.
+
+      האם ההורה שלכם צריך ייפוי כוח מתמשך? בדיקה של 2 דקות:
+      {link}
+
+      כך כדאי לפתוח את השיחה עם ההורים: לדבר על שליטה, לא על חולשה. במסמך ההורה קובע בעצמו, מראש:
+
+      • מי יחליט בשבילו: מיופה כוח אחד או כמה, ומיופה כוח חלופי
+      • על מה: עניינים רכושיים, אישיים ורפואיים, או רק חלקם
+      • לפי מה: הנחיות מקדימות לגבי מגורים, טיפול וכספים
+
+      ההחלטה נשארת של ההורה. עורך הדין נפגש איתו ומוודא שהמסמך משקף את רצונו החופשי.
+
+      שלחו לאחים 👇
 
 backlog:
   - {slug: epoa_process, link: /epoa-process.html, angle: "איך עורכים ייפוי כוח מתמשך: השלבים, בקצרה"}
