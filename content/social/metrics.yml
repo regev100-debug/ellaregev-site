@@ -52,5 +52,5 @@ weeks:
     site: {sessions_total: 8, fb_sessions: 0, direct_sessions: 7, google_organic_sessions: 1, engaged_sessions: 5, active_users: 4, page_views: 18, epoa_check_views: 0, contact_clicks: 0, top_pages_7d: [/divorce.html, /mediation.html, /, /property.html, /relocation.html]}  # direct views of newly published wave-3 pages, mostly 0s engagement: likely internal review
     self_check_completions: 0
     leads: {total: 0, facebook: 0, contact: 0, lecture: 0}
-    totals_28d: {sessions_approx: 44, fb_sessions_approx: 23, leads: 0}  # sum of weekly rows 12-03..12-30
+    totals_28d: {sessions: 52, fb_sessions: 23, leads: 0}  # sum of weekly rows 12-03..12-30
     readiness: {posts_published: 6, posts_note: "content posts only; 2 text-less photos excluded (earlier count of 5 included one)", topic_click_rate_2_posts: false, fb_leads_total: 0, business_portfolio: true, domain_verification: false}  # Meta business settings → Domains: "no domains added"
