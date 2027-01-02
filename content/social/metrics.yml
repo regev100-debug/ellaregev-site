@@ -53,4 +53,4 @@ weeks:
     self_check_completions: 0
     leads: {total: 0, facebook: 0, contact: 0, lecture: 0}
     totals_28d: {sessions: 52, fb_sessions: 23, leads: 0}  # sum of weekly rows 12-03..12-30
-    readiness: {posts_published: 6, posts_note: "content posts only; 2 text-less photos excluded (earlier count of 5 included one)", topic_click_rate_2_posts: false, fb_leads_total: 0, business_portfolio: true, domain_verification: false}  # Meta business settings → Domains: "no domains added"
+    readiness: {posts_published: 6, posts_note: "content posts only; 2 text-less photos excluded (earlier count of 5 included one)", topic_click_rate_2_posts: false, fb_leads_total: 0, business_portfolio: true, domain_verification: true}  # verified in ellaregevlaw 2027-01-02 (meta-tag, fb_domain_verification in content/settings/tracking.yml; keep the tag live)
